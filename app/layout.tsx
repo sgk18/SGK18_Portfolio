@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import LenisProvider from "@/components/providers/LenisProvider";
+import IntroLoader from "@/components/ui/IntroLoader";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -46,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-white text-[#0A0A0A] font-sans antialiased">
+        <IntroLoader />
         <LenisProvider />
         {children}
       </body>

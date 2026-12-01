@@ -6,7 +6,13 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { smoothScrollTo } from "@/lib/utils/smoothScroll";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/utils/motion";
+import {
+  gsap,
+  ScrollTrigger,
+  useGSAP,
+  prefersReducedMotion,
+  NB_EASE,
+} from "@/lib/utils/motion";
 
 interface NavItem {
   readonly label: string;
@@ -16,6 +22,7 @@ interface NavItem {
 const navItems: readonly NavItem[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Workflow", href: "#workflow" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "GitHub", href: "#github" },
@@ -28,6 +35,39 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
+
+  const handleBrandHover = () => {
+    const brandEl = brandRef.current;
+    if (prefersReducedMotion() || !brandEl) return;
+    const brackets = brandEl.querySelectorAll(".brand-bracket");
+    const node = brandEl.querySelector(".brand-node");
+
+    gsap.fromTo(
+      brackets,
+      { strokeDashoffset: 1 },
+      {
+        strokeDashoffset: 0,
+        duration: 0.34,
+        ease: NB_EASE,
+        stagger: 0.06,
+        overwrite: "auto",
+      }
+    );
+
+    if (node) {
+      gsap.fromTo(
+        node,
+        { scale: 0.6, transformOrigin: "50% 50%" },
+        {
+          scale: 1,
+          duration: 0.28,
+          ease: NB_EASE,
+          overwrite: "auto",
+        }
+      );
+    }
+  };
 
   useGSAP(
     () => {
@@ -113,15 +153,54 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand */}
         <Link
+          ref={brandRef}
           href="/"
+          onMouseEnter={handleBrandHover}
           onClick={(e) => {
             if (isHome) {
               e.preventDefault();
               smoothScrollTo("#");
             }
           }}
-          className="flex items-center gap-1 font-black text-xl uppercase tracking-tighter text-[#0A0A0A] hover:opacity-80 transition-opacity"
+          className="group flex items-center gap-2 font-black text-xl uppercase tracking-tighter text-[#0A0A0A] hover:opacity-85 transition-opacity"
         >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path
+              d="M7 3H3V17H7"
+              stroke="#0A0A0A"
+              strokeWidth="2.2"
+              strokeLinecap="square"
+              pathLength={1}
+              strokeDasharray="1"
+              strokeDashoffset="0"
+              className="brand-bracket transition-transform duration-200 group-hover:-translate-x-[0.5px]"
+            />
+            <path
+              d="M13 3H17V17H13"
+              stroke="#0A0A0A"
+              strokeWidth="2.2"
+              strokeLinecap="square"
+              pathLength={1}
+              strokeDasharray="1"
+              strokeDashoffset="0"
+              className="brand-bracket transition-transform duration-200 group-hover:translate-x-[0.5px]"
+            />
+            <rect
+              x="8"
+              y="8"
+              width="4"
+              height="4"
+              fill="#E3000F"
+              className="brand-node transition-colors duration-200 group-hover:fill-[#0A0A0A]"
+            />
+          </svg>
           <span>
             Surya<span className="text-[#E3000F]">.</span>
           </span>

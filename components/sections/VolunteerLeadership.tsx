@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import ScrollReveal from "../ui/ScrollReveal";
+import { gsap, useGSAP, NB_EASE } from "@/lib/utils/motion";
 import { Users, Mic2 } from "lucide-react";
 
 type Activity = {
@@ -102,14 +104,38 @@ const categoryMeta = {
 export default function VolunteerLeadership() {
   const leadership = activities.filter((a) => a.category === "Leadership");
   const volunteer = activities.filter((a) => a.category === "Volunteer");
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".vl-card", {
+          x: -14,
+          opacity: 0,
+          duration: 0.4,
+          stagger: 0.06,
+          ease: NB_EASE,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 84%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: gridRef }
+  );
 
   return (
     <section
       id="volunteer-leadership"
       className="section-padding bg-[#FFF5F5] border-b-2 border-[#0A0A0A]"
     >
-      <ScrollReveal>
-        <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
+        <ScrollReveal>
           {/* Section header */}
           <div className="flex items-center gap-3 mb-10">
             <span className="w-4 h-4 bg-[#E3000F] border-2 border-[#0A0A0A] inline-block" />
@@ -117,90 +143,90 @@ export default function VolunteerLeadership() {
               VOLUNTEER &amp; LEADERSHIP
             </h2>
           </div>
+        </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {/* ── Leadership column ── */}
-            <div>
-              <div className="flex items-center gap-2 mb-6">
-                <Mic2 size={16} className="text-[#E3000F]" />
-                <span className="font-black uppercase text-sm tracking-widest text-[#E3000F]">
-                  Leadership
-                </span>
-              </div>
-              <div className="relative border-l-4 border-[#E3000F] pl-6 ml-2 space-y-8">
-                {leadership.map((item, i) => (
-                  <div key={i} className="relative">
-                    <div className="absolute -left-[32px] top-5 w-3 h-3 bg-[#E3000F] border-2 border-[#0A0A0A] rounded-none" />
-                    <div className="border-2 border-[#0A0A0A] bg-white p-5 shadow-[5px_5px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0A0A0A] transition-all rounded-none">
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <div>
-                          <h3 className="font-black uppercase text-base text-[#0A0A0A] leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="font-mono text-xs text-[#E3000F] font-bold mt-0.5">
-                            {item.org}
-                          </p>
-                        </div>
-                        <span className="border-2 border-[#0A0A0A] bg-white font-mono text-xs px-2 py-0.5 shadow-[2px_2px_0px_#0A0A0A] text-[#0A0A0A] font-bold whitespace-nowrap shrink-0">
-                          {item.date}
-                        </span>
-                      </div>
-                      <ul className="space-y-2 text-[#3a3a3a] text-sm font-medium">
-                        {item.points.map((pt, pi) => (
-                          <li key={pi} className="flex gap-2.5 items-start">
-                            <span className="text-[#E3000F] font-bold shrink-0 mt-0.5">■</span>
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ))}
-              </div>
+        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {/* ── Leadership column ── */}
+          <div>
+            <div className="flex items-center gap-2 mb-6">
+              <Mic2 size={16} className="text-[#E3000F]" />
+              <span className="font-black uppercase text-sm tracking-widest text-[#E3000F]">
+                Leadership
+              </span>
             </div>
-
-            {/* ── Volunteer column ── */}
-            <div>
-              <div className="flex items-center gap-2 mb-6">
-                <Users size={16} className="text-[#0A0A0A]" />
-                <span className="font-black uppercase text-sm tracking-widest text-[#0A0A0A]">
-                  Volunteer
-                </span>
-              </div>
-              <div className="relative border-l-4 border-[#0A0A0A] pl-6 ml-2 space-y-8">
-                {volunteer.map((item, i) => (
-                  <div key={i} className="relative">
-                    <div className="absolute -left-[32px] top-5 w-3 h-3 bg-[#0A0A0A] border-2 border-[#0A0A0A] rounded-none" />
-                    <div className="border-2 border-[#0A0A0A] bg-[#FFF5F5] p-5 shadow-[5px_5px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0A0A0A] transition-all rounded-none">
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <div>
-                          <h3 className="font-black uppercase text-base text-[#0A0A0A] leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="font-mono text-xs text-[#666666] font-bold mt-0.5">
-                            {item.org}
-                          </p>
-                        </div>
-                        <span className="border-2 border-[#0A0A0A] bg-white font-mono text-xs px-2 py-0.5 shadow-[2px_2px_0px_#0A0A0A] text-[#0A0A0A] font-bold whitespace-nowrap shrink-0">
-                          {item.date}
-                        </span>
+            <div className="relative border-l-4 border-[#E3000F] pl-6 ml-2 space-y-8">
+              {leadership.map((item, i) => (
+                <div key={i} className="vl-card relative">
+                  <div className="absolute -left-[32px] top-5 w-3 h-3 bg-[#E3000F] border-2 border-[#0A0A0A] rounded-none" />
+                  <div className="border-2 border-[#0A0A0A] bg-white p-5 shadow-[5px_5px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0A0A0A] transition-all rounded-none">
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <div>
+                        <h3 className="font-black uppercase text-base text-[#0A0A0A] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="font-mono text-xs text-[#E3000F] font-bold mt-0.5">
+                          {item.org}
+                        </p>
                       </div>
-                      <ul className="space-y-2 text-[#3a3a3a] text-sm font-medium">
-                        {item.points.map((pt, pi) => (
-                          <li key={pi} className="flex gap-2.5 items-start">
-                            <span className="text-[#0A0A0A] font-bold shrink-0 mt-0.5">■</span>
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <span className="border-2 border-[#0A0A0A] bg-white font-mono text-xs px-2 py-0.5 shadow-[2px_2px_0px_#0A0A0A] text-[#0A0A0A] font-bold whitespace-nowrap shrink-0">
+                        {item.date}
+                      </span>
                     </div>
+                    <ul className="space-y-2 text-[#3a3a3a] text-sm font-medium">
+                      {item.points.map((pt, pi) => (
+                        <li key={pi} className="flex gap-2.5 items-start">
+                          <span className="text-[#E3000F] font-bold shrink-0 mt-0.5">■</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Volunteer column ── */}
+          <div>
+            <div className="flex items-center gap-2 mb-6">
+              <Users size={16} className="text-[#0A0A0A]" />
+              <span className="font-black uppercase text-sm tracking-widest text-[#0A0A0A]">
+                Volunteer
+              </span>
+            </div>
+            <div className="relative border-l-4 border-[#0A0A0A] pl-6 ml-2 space-y-8">
+              {volunteer.map((item, i) => (
+                <div key={i} className="vl-card relative">
+                  <div className="absolute -left-[32px] top-5 w-3 h-3 bg-[#0A0A0A] border-2 border-[#0A0A0A] rounded-none" />
+                  <div className="border-2 border-[#0A0A0A] bg-[#FFF5F5] p-5 shadow-[5px_5px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0A0A0A] transition-all rounded-none">
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <div>
+                        <h3 className="font-black uppercase text-base text-[#0A0A0A] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="font-mono text-xs text-[#666666] font-bold mt-0.5">
+                          {item.org}
+                        </p>
+                      </div>
+                      <span className="border-2 border-[#0A0A0A] bg-white font-mono text-xs px-2 py-0.5 shadow-[2px_2px_0px_#0A0A0A] text-[#0A0A0A] font-bold whitespace-nowrap shrink-0">
+                        {item.date}
+                      </span>
+                    </div>
+                    <ul className="space-y-2 text-[#3a3a3a] text-sm font-medium">
+                      {item.points.map((pt, pi) => (
+                        <li key={pi} className="flex gap-2.5 items-start">
+                          <span className="text-[#0A0A0A] font-bold shrink-0 mt-0.5">■</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

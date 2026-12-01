@@ -1,7 +1,9 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
+import KineticStrip from "@/components/ui/KineticStrip";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
+import EngineeringWorkflow from "@/components/sections/EngineeringWorkflow";
 import Experience from "@/components/sections/Experience";
 import VolunteerLeadership from "@/components/sections/VolunteerLeadership";
 import Projects from "@/components/sections/Projects";
@@ -20,8 +22,10 @@ export default function Home() {
       <VisitTracker />
       <Navbar />
       <Hero />
+      <KineticStrip />
       <About />
       <Skills />
+      <EngineeringWorkflow />
       <Experience />
       <VolunteerLeadership />
       <Projects />

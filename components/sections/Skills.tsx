@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Code2,
   Smartphone,
@@ -7,6 +8,7 @@ import {
   Wrench,
 } from "lucide-react";
 import ScrollReveal from "../ui/ScrollReveal";
+import { gsap, useGSAP, NB_EASE } from "@/lib/utils/motion";
 
 type Skill = {
   name: string;
@@ -86,11 +88,35 @@ const categories: Category[] = [
 
 export default function Skills() {
   const totalSkills = categories.reduce((acc, cat) => acc + cat.skills.length, 0);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".skill-category-card", {
+          y: 18,
+          opacity: 0,
+          duration: 0.4,
+          stagger: 0.07,
+          ease: NB_EASE,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: gridRef }
+  );
 
   return (
     <section id="skills" className="section-padding bg-white border-b-2 border-[#0A0A0A]">
-      <ScrollReveal>
-        <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
+        <ScrollReveal>
           {/* Section header */}
           <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
             <div className="flex items-center gap-3">
@@ -101,44 +127,44 @@ export default function Skills() {
               2D SPRITES EQUIPPED · {totalSkills} SKILLS
             </span>
           </div>
+        </ScrollReveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((cat) => (
-              <div
-                key={cat.title}
-                className="border-2 border-[#0A0A0A] bg-white p-6 shadow-[4px_4px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0A0A0A] rounded-none transition-all duration-150"
-              >
-                <div className="flex items-center gap-2 mb-4 pb-2 border-b-2 border-[#0A0A0A]">
-                  <span className="text-[#0A0A0A]">{cat.icon}</span>
-                  <h3 className="font-black uppercase text-[#E3000F] text-xs tracking-widest">{cat.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="border-2 border-[#0A0A0A] bg-white text-[#0A0A0A] px-2.5 py-1.5 
-                                 font-mono text-sm font-bold shadow-[3px_3px_0px_#0A0A0A] 
-                                 hover:bg-[#E3000F] hover:text-white hover:-translate-x-0.5 
-                                 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#0A0A0A] 
-                                 transition-all cursor-default rounded-none inline-flex items-center gap-2 group"
-                    >
-                      <img
-                        src={skill.sprite}
-                        alt=""
-                        width={18}
-                        height={18}
-                        className="w-[18px] h-[18px] shrink-0 [image-rendering:pixelated] group-hover:scale-110 transition-transform"
-                        loading="lazy"
-                      />
-                      <span>{skill.name}</span>
-                    </span>
-                  ))}
-                </div>
+        <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {categories.map((cat) => (
+            <div
+              key={cat.title}
+              className="skill-category-card border-2 border-[#0A0A0A] bg-white p-6 shadow-[4px_4px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0A0A0A] rounded-none transition-all duration-150"
+            >
+              <div className="flex items-center gap-2 mb-4 pb-2 border-b-2 border-[#0A0A0A]">
+                <span className="text-[#0A0A0A]">{cat.icon}</span>
+                <h3 className="font-black uppercase text-[#E3000F] text-xs tracking-widest">{cat.title}</h3>
               </div>
-            ))}
-          </div>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill.name}
+                    className="border-2 border-[#0A0A0A] bg-white text-[#0A0A0A] px-2.5 py-1.5 
+                               font-mono text-sm font-bold shadow-[3px_3px_0px_#0A0A0A] 
+                               hover:bg-[#E3000F] hover:text-white hover:-translate-x-0.5 
+                               hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#0A0A0A] 
+                               transition-all cursor-default rounded-none inline-flex items-center gap-2 group"
+                  >
+                    <img
+                      src={skill.sprite}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="w-[18px] h-[18px] shrink-0 [image-rendering:pixelated] group-hover:scale-110 transition-transform"
+                      loading="lazy"
+                    />
+                    <span>{skill.name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

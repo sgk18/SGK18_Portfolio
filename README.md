@@ -21,8 +21,78 @@
 * **Architecture:** Next.js 16 (App Router), React 19, Server Actions, Edge Route Handlers
 * **Database:** SQLite (local development) / Turso LibSQL (edge-replicated production) via Prisma ORM
 * **Modules:** 12 unified career management workflows in a protected administrator console
+* **Motion & Transitions:** Synchronized **Lenis** smooth scroll + **GSAP ScrollTrigger** choreography + **Anime.js v4 `createTimer`** telemetry &amp; count-ups
 * **Telemetry:** 0-cookie, privacy-preserving SHA-256 IP hashing for visits, downloads, and project clicks
 * **Email Infrastructure:** Resend transactional mail with SMTP `In-Reply-To` header resolution and local IST timezone scheduling
+
+---
+
+## Proof of Work &amp; Live GitHub Stats
+
+Beyond Atlas itself, the portfolio surfaces live engineering proof across production platforms, hybrid mobile apps, and peer-reviewed research.
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=sgk18&show_icons=true&include_all_commits=true&rank_icon=github&show=reviews,prs_merged,prs_merged_percentage,discussions_started,discussions_answered&line_height=25&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&ring_color=E3000F&border_radius=0&cache_seconds=21600" />
+    <img src="https://github-readme-stats.vercel.app/api?username=sgk18&show_icons=true&include_all_commits=true&rank_icon=github&show=reviews,prs_merged,prs_merged_percentage,discussions_started,discussions_answered&line_height=25&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&ring_color=E3000F&border_radius=0&cache_seconds=21600" width="49%" alt="Suryachalam's GitHub Stats" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=sgk18&layout=compact&langs_count=8&size_weight=0.5&count_weight=0.5&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&border_color=E3000F&border_radius=0&cache_seconds=21600" />
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sgk18&layout=compact&langs_count=8&size_weight=0.5&count_weight=0.5&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&border_color=0A0A0A&border_radius=0&cache_seconds=21600" width="49%" alt="Top Languages" />
+  </picture>
+</div>
+
+<br/>
+
+<div align="center">
+  <a href="https://github.com/sgk18/SGK18_Portfolio">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=SGK18_Portfolio&show_owner=true&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&border_radius=0" />
+      <img src="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=SGK18_Portfolio&show_owner=true&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&border_radius=0" width="49%" alt="SGK18_Portfolio" />
+    </picture>
+  </a>
+  <a href="https://github.com/sgk18/socio2026v2">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=socio2026v2&show_owner=true&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&border_radius=0" />
+      <img src="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=socio2026v2&show_owner=true&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&border_radius=0" width="49%" alt="socio2026v2" />
+    </picture>
+  </a>
+  <a href="https://github.com/sgk18/sociomobilev2">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=sociomobilev2&show_owner=true&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&border_radius=0" />
+      <img src="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=sociomobilev2&show_owner=true&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&border_radius=0" width="49%" alt="sociomobilev2" />
+    </picture>
+  </a>
+  <a href="https://github.com/sgk18/labyrinth">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=labyrinth&show_owner=true&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&border_radius=0" />
+      <img src="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=labyrinth&show_owner=true&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&border_radius=0" width="49%" alt="labyrinth" />
+    </picture>
+  </a>
+  <a href="https://github.com/sgk18/Facultyapp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=Facultyapp&show_owner=true&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&border_radius=0" />
+      <img src="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=Facultyapp&show_owner=true&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&border_radius=0" width="49%" alt="Facultyapp" />
+    </picture>
+  </a>
+  <a href="https://github.com/sgk18/NoteNova">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=NoteNova&show_owner=true&bg_color=0A0A0A&title_color=E3000F&text_color=FFFFFF&icon_color=E3000F&border_color=E3000F&border_radius=0" />
+      <img src="https://github-readme-stats.vercel.app/api/pin/?username=sgk18&repo=NoteNova&show_owner=true&bg_color=FFFFFF&title_color=E3000F&text_color=0A0A0A&icon_color=E3000F&border_color=0A0A0A&border_radius=0" width="49%" alt="NoteNova" />
+    </picture>
+  </a>
+</div>
+
+### Production Proof of Work &amp; Verified Outcomes
+
+| System / Milestone | Engineering Proof | Verified Impact &amp; Links |
+| :--- | :--- | :--- |
+| **SOCIO V2 &amp; Mobile (CICF)** | Valkey caching, multi-channel push (OneSignal + FCM + VAPID + SW), **22-route** Capacitor Android APK &amp; offline-first IndexedDB QR scanner across **9+ role-gated** workflows | **40% lower** PostgreSQL overhead · **99.8% push delivery** · [Web](https://socio.christuniversity.in) · [Mobile](https://app.withsocio.com) |
+| **ICSDI 2026 Research Paper** | *A Unified AI-Driven Institutional Intelligence Platform for Accreditation, Ranking, and ESG Reporting* — mapped NAAC 2024 vs NIRF 2025 (**15/57** shared items) with a 4-layer / 5-level validation architecture | Accepted &amp; presented Nov 2026 (Gulf University, Bahrain · Taylor &amp; Francis proceedings) · [Case Study](https://suryachalam.vercel.app/projects/institutional-intelligence-platform) |
+| **Atlas (`SGK18_Portfolio`)** | Full-stack Next.js 16 portfolio + **12-module** admin console, two-way Resend SMTP CRM, **43-window** deadline engine, **17 Prisma models**, and **38** Aseprite sprites | Live at [suryachalam.vercel.app](https://suryachalam.vercel.app) · [Case Study](https://suryachalam.vercel.app/projects/atlas-portfolio) |
+| **Labyrinth CS Club Platform** | Dynamic form builder, applicant pipeline, Supabase PostgreSQL with RLS, local JSON auto-failover, JOSE JWT Edge Middleware &amp; `.docx` generator | [labyrinth.christuniversity.in](https://labyrinth.christuniversity.in) · [Repo](https://github.com/sgk18/labyrinth) |
+| **FacultyApp &amp; NoteNova** | Flutter + Riverpod / Next.js institutional workflow with Google OAuth/Calendar/Gmail APIs + multi-user study platform with AI tools &amp; real-time DM | [FacultyApp](https://github.com/sgk18/Facultyapp) · [NoteNova](https://note-nova-khaki.vercel.app) |
+| **Certifications &amp; Awards** | Oracle Data Platform 2025 Foundations (`328494602OCI25DCFA`) · WeMakeDevs AWS (`J8KH4-2TG34`) · 1st Place MPL (SEQUENCE 2026) · Runner-Up Frontend Frenzy (Xactitude 2026) · 3rd Prize National Science Day | Verified credentials across Cloud, DBMS, Algorithms &amp; Product UI |
 
 ---
 
@@ -137,7 +207,7 @@ sequenceDiagram
 ---
 
 ### 2. Proactive Deadline Intelligence Daemon
-The deadline engine ([`lib/deadlineEngine.ts`](file:///c:/projects/SGK18_Portfolio/lib/deadlineEngine.ts)) operates as an autonomous background daemon:
+The deadline engine ([`lib/engine/deadlineEngine.ts`](lib/engine/deadlineEngine.ts)) operates as an autonomous background daemon:
 * **Warning Windows:** Continuously evaluates upcoming deadlines across Applications, Hackathons, Goals, and Follow-ups across 43 active warning windows.
 * **Auto-Expiry Transitions:** Automatically flips stale deadlines to `EXPIRED` or `ARCHIVED`, recording an immutable event in `activity_logs`.
 * **Timezone-Aligned Digests:** Computes UTC+05:30 (IST) relative offsets to deliver morning briefings (8:00 AM IST) and evening summaries (8:00 PM IST) directly to Surya's inbox.
@@ -153,7 +223,7 @@ Atlas respects visitor privacy while gathering high-fidelity engagement insights
 
 ## Database Architecture (Prisma & Turso LibSQL)
 
-The relational schema is defined in [`prisma/schema.prisma`](file:///c:/projects/SGK18_Portfolio/prisma/schema.prisma) across 17 models:
+The relational schema is defined in [`prisma/schema.prisma`](prisma/schema.prisma) across 17 models:
 
 ```mermaid
 erDiagram
@@ -372,19 +442,25 @@ SGK18_Portfolio/
 ├── app/                        # Next.js 16 App Router Core
 │   ├── actions/                # Server Actions (Atlas mutations & CRM triggers)
 │   ├── admin/                  # Protected Atlas Console UI & CRM workspace
-│   ├── api/                    # Serverless APIs (telemetry, contact, cron, webhook)
+│   ├── api/                    # Serverless APIs (telemetry, contact, cron, webhook, github)
+│   ├── projects/               # Projects filter directory & dynamic case study SSG pages
 │   ├── globals.css             # Tailwind v4 theme tokens & Neo-brutalist styles
+│   ├── template.tsx            # GSAP architectural route entrance transition
 │   └── page.tsx                # Public Portfolio Home
 ├── assets/                     # Project branding & README visual system
 │   └── readme/                 # Hero SVG, module diagrams, architecture banners
 ├── components/                 # Reusable UI component modules
-│   ├── layout/                 # Navbar, Footer, StaggeredMenu, PillNav
-│   ├── sections/               # Hero, About, Skills, Experience, Projects, etc.
-│   └── ui/                     # CaseStudyModal, ScrollReveal, RetroBadges
-├── lib/                        # Architecture & DAL Utilities
-│   ├── db.ts                   # Centralized Data Access Layer
-│   ├── deadlineEngine.ts       # Proactive deadline background scheduler
-│   └── prisma.ts               # Prisma singleton with LibSQL adapter
+│   ├── layout/                 # Navbar (ScrollTrigger progress), Footer, StaggeredMenu, PillNav
+│   ├── projects/               # ProjectsDirectory, MermaidDiagram
+│   ├── providers/              # LenisProvider (GSAP ticker sync), VisitTracker
+│   ├── sections/               # Hero, About, Skills, EngineeringWorkflow, Experience, Projects, etc.
+│   └── ui/                     # CaseStudyModal, IntroLoader, KineticStrip, ScrollReveal, Hyperspeed
+├── data/                       # Typed project, case study & publication registries
+├── lib/                        # Architecture, Motion & DAL Utilities
+│   ├── db/                     # db.ts & Prisma singleton with LibSQL adapter
+│   ├── engine/                 # deadlineEngine.ts proactive background scheduler
+│   ├── hooks/                  # useCountUpTimer.ts (Anime.js v4 createTimer hook)
+│   └── utils/                  # motion.ts (GSAP/ScrollTrigger setup) & smoothScroll.ts
 ├── prisma/                     # Relational Database Model
 │   └── schema.prisma           # 17 entity definitions & indexes
 ├── public/                     # Static production assets

@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import ScrollReveal from "../ui/ScrollReveal";
+import { gsap, useGSAP, NB_EASE } from "@/lib/utils/motion";
 
 const principles = [
   {
@@ -36,40 +38,65 @@ const principles = [
 ];
 
 export default function Philosophy() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".philosophy-card", {
+          y: 18,
+          opacity: 0,
+          duration: 0.4,
+          stagger: 0.06,
+          ease: NB_EASE,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: gridRef }
+  );
+
   return (
     <section id="philosophy" className="section-padding bg-white border-b-2 border-[#0A0A0A]">
-      <ScrollReveal>
-        <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
+        <ScrollReveal>
           {/* Section header */}
           <div className="flex items-center gap-3 mb-10">
             <span className="w-4 h-4 bg-[#E3000F] border-2 border-[#0A0A0A] inline-block" />
             <h2 className="font-black text-3xl md:text-4xl uppercase tracking-tight text-[#0A0A0A]">PHILOSOPHY</h2>
           </div>
-          
+
           <p className="text-[#3a3a3a] font-medium mt-[-20px] mb-12 max-w-2xl leading-relaxed">
             These are the principles that guide every technical decision I make — from database schema design to how I name a function.
           </p>
+        </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {principles.map((p) => (
-              <div
-                key={p.number}
-                className="group border-2 border-[#0A0A0A] bg-white p-6 shadow-[5px_5px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0A0A0A] rounded-none transition-all duration-150 flex flex-col gap-4"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="font-mono text-3xl font-black text-[#E3000F] select-none shrink-0">
-                    {p.number}
-                  </span>
-                  <h3 className="text-[#0A0A0A] font-black uppercase text-base leading-snug pt-1.5">
-                    {p.title}
-                  </h3>
-                </div>
-                <p className="text-[#3a3a3a] font-medium text-sm leading-relaxed">{p.body}</p>
+        <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {principles.map((p) => (
+            <div
+              key={p.number}
+              className="philosophy-card group border-2 border-[#0A0A0A] bg-white p-6 shadow-[5px_5px_0px_#0A0A0A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0A0A0A] rounded-none transition-all duration-150 flex flex-col gap-4"
+            >
+              <div className="flex items-start gap-4">
+                <span className="font-mono text-3xl font-black text-[#E3000F] select-none shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  {p.number}
+                </span>
+                <h3 className="text-[#0A0A0A] font-black uppercase text-base leading-snug pt-1.5">
+                  {p.title}
+                </h3>
               </div>
-            ))}
-          </div>
+              <p className="text-[#3a3a3a] font-medium text-sm leading-relaxed">{p.body}</p>
+            </div>
+          ))}
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }
