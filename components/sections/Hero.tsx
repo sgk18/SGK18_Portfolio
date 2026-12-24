@@ -213,7 +213,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border-2 border-[#0A0A0A] bg-white font-mono text-xs font-bold uppercase tracking-wider text-[#0A0A0A] shadow-[3px_3px_0px_#0A0A0A] mb-8 rounded-none"
         >
           <span className="w-2.5 h-2.5 bg-emerald-500 border border-[#0A0A0A] shrink-0" />
-          Product Engineering Intern @ SOCIO · Bengaluru, India
+          Open to internships Mar–May 2027 · Bengaluru, India
         </motion.div>
 
         {/* Main headline */}
@@ -247,7 +247,7 @@ export default function Hero() {
           className="text-base md:text-lg text-[#262626] font-medium max-w-2xl mx-auto leading-relaxed mb-8"
         >
           Building scalable web platforms, offline-first mobile applications, and resilient
-          real-time infrastructure. Currently shipping production features at{" "}
+          real-time infrastructure. Previously shipped production features at{" "}
           <span className="font-bold text-[#0A0A0A] underline decoration-[#E3000F] decoration-2 underline-offset-4">
             SOCIO
           </span>

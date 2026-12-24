@@ -34,6 +34,7 @@ const categories: Category[] = [
       { name: "SQL", sprite: "/sprites/skills/sql.png" },
       { name: "PL/SQL", sprite: "/sprites/skills/plsql.png" },
       { name: "C++", sprite: "/sprites/skills/cpp.png" },
+      { name: "Go", sprite: "/sprites/skills/go.png" },
     ],
   },
   {

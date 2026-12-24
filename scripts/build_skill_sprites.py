@@ -1106,6 +1106,42 @@ def draw_figma():
     return make_sprite(d)
 
 # ── 38. JWT ─────────────────────────────────────────────────
+def draw_go():
+    d = {}
+    c_cyan = hex_to_rgba("#00ADD8")
+    c_dark = hex_to_rgba("#007D9C")
+    c_hi = hex_to_rgba("#5DC9E2")
+    c_white = (255, 255, 255, 255)
+
+    for y in range(2, 18):
+        for x in range(2, 18):
+            if x in (2, 17) or y in (2, 17):
+                d[(x, y)] = c_dark
+            elif x == 3 or y == 3:
+                d[(x, y)] = c_hi
+            else:
+                d[(x, y)] = c_cyan
+
+    # Letter 'G'
+    for x in range(5, 10):
+        d[(x, 6)] = c_white
+        d[(x, 13)] = c_white
+    for y in range(7, 13):
+        d[(5, y)] = c_white
+    for x in range(7, 10):
+        d[(x, 10)] = c_white
+    d[(9, 11)] = d[(9, 12)] = c_white
+
+    # Letter 'O'
+    for x in range(12, 15):
+        d[(x, 6)] = c_white
+        d[(x, 13)] = c_white
+    for y in range(7, 13):
+        d[(11, y)] = c_white
+        d[(15, y)] = c_white
+
+    return make_sprite(d)
+
 def draw_jwt():
     d = {}
     c_pink = hex_to_rgba("#FB015B")
@@ -1130,6 +1166,7 @@ def draw_jwt():
 # Map all skills
 SKILL_GENERATORS = {
     "typescript": draw_typescript,
+    "go": draw_go,
     "javascript": draw_javascript,
     "python": draw_python,
     "java": draw_java,

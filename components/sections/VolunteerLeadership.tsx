@@ -17,10 +17,23 @@ const activities: Activity[] = [
   /* ── Leadership ──────────────────────────────────── */
   {
     category: "Leadership",
+    title: "Student Coordinator — JAVAFEST 2026",
+    org: "International symposium on Java and AI, CHRIST University",
+    date: "Dec 2026",
+    points: [
+      "Coordinated a symposium with 23 speakers, 4 tracks and about 650 people.",
+      "Planned the schedule and halls and designed the certificates.",
+      "Briefed the volunteers and ran the Student League as overall coordinator.",
+    ],
+  },
+  {
+    category: "Leadership",
     title: "Vertical Head — DevZen",
     org: "Labyrinth — CS Club at CHRIST (Deemed to be University)",
     date: "Jul 2026 – Present",
     points: [
+      "Co-led APP-O-THON: 39 teams of 4th-semester students built apps from ideas written by other teams, and 20 finalists demoed live to alumni judges.",
+      "Taught CODE//SHIFT, an AI-assisted frontend session, to two BCA classes with three teammates.",
       "Lead the planning and execution of technical initiatives that foster innovation, collaboration, and hands-on learning across the student developer community.",
       "Coordinate workshops, coding competitions, hackathons, and developer-focused events while managing a team to deliver high-impact experiences.",
       "Drive community building, strategic planning, and industry collaborations to create opportunities for members to enhance their technical and leadership skills.",
@@ -33,7 +46,9 @@ const activities: Activity[] = [
     org: "Christ University, Bangalore",
     date: "Jul 2026 – Aug 2026",
     points: [
-      "Led marketing and registration activities for Interface, supporting event outreach and attendee coordination.",
+      "Helped deliver INTERFACE '26, the Department of Computer Science's annual tech fest, which drew 400+ participants.",
+      "Grew participation by reaching out to colleges and institutions.",
+      "Managed participant registrations and communication from sign-up to event day.",
     ],
   },
   {

@@ -246,7 +246,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     id: 'socio-website',
     title: 'SOCIO — Official Website',
     tagline: 'Full-scale university event platform — production system serving real users',
-    period: 'Apr 2026 – Present',
+    period: 'Apr 2026 – Jun 2026',
     role: 'Product Engineering Intern (Full Stack)',
     problem:
       'CHRIST University had no unified platform for event discovery, team registrations, ticketing, or role-based operations. Event organizers relied on manual spreadsheets and WhatsApp groups, attendance was tracked with paper, and there was no audit trail for critical workflows like CFO approvals or venue allocation.',
@@ -365,7 +365,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     id: 'socio-mobile',
     title: 'SOCIO Mobile',
     tagline: 'Hybrid Android app — offline-first QR, push notifications, native device APIs',
-    period: 'Apr 2026 – Present',
+    period: 'Apr 2026 – Jun 2026',
     role: 'Mobile Engineer (Hybrid)',
     problem:
       'Event organizers needed a native Android app for QR attendance scanning that worked in basements and auditoriums with zero internet connectivity. Existing web-only flows required a stable connection and had no push notification support.',

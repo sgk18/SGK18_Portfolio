@@ -15,16 +15,27 @@ type Job = {
 
 const jobs: Job[] = [
   {
+    title: "Open Source Contributor",
+    company: "Social Winter of Code (SWOC)",
+    location: "Remote",
+    dates: "Nov 2026 – Present",
+    type: "Open Source",
+    achievements: [
+      "Contributing to open-source projects with Git and GitHub.",
+    ],
+  },
+  {
     title: "Product Engineering Intern",
     company: "SOCIO — Campus Event Platform (CHRIST Incubation and Consultancy Foundation)",
     location: "Bengaluru, India",
-    dates: "Apr 2026 – Present",
+    dates: "Apr 2026 – Jun 2026",
     type: "Internship",
     achievements: [
-      "Implemented a Valkey (Redis-compatible) caching layer for session management, notification queuing, real-time attendance counters, and PostgreSQL load reduction.",
-      "Built push notification infrastructure with OneSignal, FCM, Web Push/VAPID, and Service Workers for simultaneous PWA and Native Android delivery.",
-      "Developed an offline-first QR scanner using IndexedDB/Dexie.js with background sync, cooldown-based duplicate prevention, and conflict resolution.",
-      "Shipped features across Web, PWA, and Native Android (Capacitor) simultaneously under high-tempo agile sprint workflows.",
+      "Shipped the SOCIO mobile experience (PWA and Android app) from the first commit as lead contributor: 489 commits, 90% of the repository.",
+      "Replaced manual event entry with real-time QR check-in that supports phone cameras and hardware scanners, with QR expiry and format validation.",
+      "Built a push notification pipeline (OneSignal and Web Push) with admin broadcasts for web and Android.",
+      "Delivered Google Wallet passes, a redesigned event pass, a role-based catering dashboard, XLSX exports and an AI assistant across 190 commits to the main platform.",
+      "Fixed high-severity dependency vulnerabilities and stabilised the auth flow.",
     ],
   },
   {
@@ -34,10 +45,9 @@ const jobs: Job[] = [
     dates: "Jul 2025 – Present",
     type: "Part-time",
     achievements: [
-      "Developed and maintained the official website using HTML5 and CSS3, including custom animations.",
-      "Enhanced mobile responsiveness and improved cross-device compatibility across all pages.",
-      "Collaborated with organising committees to support academic initiatives and event coordination.",
-      "Managed structured version control workflows using Git and GitHub.",
+      "Built and maintain the centre's official website as a responsive, Git-managed project.",
+      "Help plan and run academic and peacebuilding events as a core committee member.",
+      "Turn the committee's goals into web features that students and visitors can easily use.",
     ],
   },
 ];

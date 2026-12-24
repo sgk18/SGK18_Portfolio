@@ -23,6 +23,9 @@ const stats: StatItem[] = [
 
 const achievements = [
   "Co-author & Presenter — ICSDI 2026, Gulf University, Bahrain (Taylor & Francis proceedings)",
+  "Student Coordinator — JAVAFEST 2026 (23 speakers, 4 tracks, about 650 people)",
+  "Merged pull request — freeCodeCamp",
+  "2,408th of 4,459 finalists — HackerRank Orchestrate",
   "Runner-Up — Frontend Frenzy, Xactitude IT Fest 2026",
   "1st Place — Mathematics Premier League (MPL), SEQUENCE 2026",
   "Participant — Madhava Mathematics Competition 2026",
@@ -104,10 +107,10 @@ export default function About() {
               </div>
 
               <p className="text-[#0A0A0A] font-medium leading-relaxed text-lg">
-                I&apos;m a Full-Stack and Product Engineer with hands-on production experience
-                building scalable hybrid platforms, real-time systems, and offline-first mobile applications.
-                I specialise in building performant systems across the full stack, currently interning at
-                SOCIO (startup-grade campus event platform) — from Valkey caching and push notifications to Capacitor hybrid apps.
+                I&apos;m a Full-Stack and Product Engineer who ships web and mobile products end to end. At SOCIO,
+                CHRIST University&apos;s campus event platform, I was the lead contributor on the mobile app (489 commits)
+                and built offline QR check-in, push notifications on web and Android, and Google Wallet passes.
+                I&apos;m looking for a software engineering internship from March to May 2027.
               </p>
 
               <p className="text-[#3a3a3a] font-medium leading-relaxed">

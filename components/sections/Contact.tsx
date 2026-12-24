@@ -144,7 +144,7 @@ export default function Contact() {
             {/* Left: message */}
             <div className="space-y-8 text-[#0A0A0A]">
               <p className="text-lg font-medium leading-relaxed">
-                Open to <span className="underline decoration-[#E3000F] decoration-2 font-bold">internships</span>,{" "}
+                Open to <span className="underline decoration-[#E3000F] decoration-2 font-bold">internships (Mar–May 2027)</span>,{" "}
                 <span className="underline decoration-[#E3000F] decoration-2 font-bold">freelance projects</span>, and{" "}
                 <span className="underline decoration-[#E3000F] decoration-2 font-bold">collaborations</span> — especially
                 in full-stack product engineering, hybrid mobile, offline-first systems, EdTech, and AI-integrated applications.
