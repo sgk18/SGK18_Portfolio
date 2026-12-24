@@ -6,7 +6,7 @@ import { mkdirSync } from "node:fs";
 import sharp from "sharp";
 import { logo } from "./skill_icon_paths.mjs";
 
-const SIZE = 40, FRAMES = 16, OVER = 4;
+const SIZE = 40, FRAMES = 48, OVER = 4;
 const OUT = "public/sprites/stack";
 const INK = "#231b3e";
 const { sin, cos, PI, round, max, min, floor } = Math;
@@ -505,7 +505,7 @@ const sheets = await Promise.all(
       for (let y = 0; y < SIZE; y++) frame.copy(sheet, (y * SIZE * FRAMES + f * SIZE) * 4, y * SIZE * 4, (y + 1) * SIZE * 4);
     }
     const png = await sharp(sheet, { raw: { width: SIZE * FRAMES, height: SIZE, channels: 4 } }).png({ palette: true, colours: 64, dither: 0 }).toBuffer();
-    await sharp(png).toFile(`${OUT}/${name}.png`);
+    await sharp(png).webp({ lossless: true, effort: 6 }).toFile(`${OUT}/${name}.webp`);
     return { name, png };
   }),
 );
@@ -514,7 +514,7 @@ console.log(`${sheets.length} icons, ${FRAMES} frames each`);
 if (process.argv[2]) {
   // Four moments of every icon, four icons to a row
   const cell = 80, across = 4;
-  const tiles = await Promise.all(sheets.flatMap(({ png }, i) => [0, 3, 6, 10].map(async (f, k) => ({
+  const tiles = await Promise.all(sheets.flatMap(({ png }, i) => [0, 9, 18, 30].map(async (f, k) => ({
     input: await sharp(await sharp(png).extract({ left: f * SIZE, top: 0, width: SIZE, height: SIZE }).toBuffer()).resize(cell, cell, { kernel: "nearest" }).toBuffer(),
     left: (i % across) * (cell * 4 + 40) + k * cell, top: floor(i / across) * (cell + 10) + 5,
   }))));

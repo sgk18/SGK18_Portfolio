@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { activities, jobs } from "@/data/profile";
-import { gsap, useGSAP } from "@/lib/utils/motion";
+import { prefersReducedMotion } from "@/lib/utils/motion";
 import { Section, Title } from "./ui";
 
 const ENTRIES = [
@@ -14,17 +14,38 @@ export default function Experience() {
   const trail = useRef<HTMLDivElement>(null);
 
   // The line fills in as you scroll past it
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const scrollTrigger = { trigger: trail.current, start: "top 55%", end: "bottom 55%", scrub: 0.6 };
-        gsap.to(".trail-tip", { top: "100%", ease: "none", scrollTrigger });
-        gsap.fromTo(".trail-done", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger });
-      });
-    },
-    { scope: trail },
-  );
+  useEffect(() => {
+    const box = trail.current;
+    const done = box?.querySelector<HTMLElement>(".trail-done");
+    const tip = box?.querySelector<HTMLElement>(".trail-tip");
+    if (!box || !done || !tip || prefersReducedMotion()) return;
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const { top, height } = box.getBoundingClientRect();
+      const share = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - top) / height));
+      done.style.transform = `scaleY(${share})`;
+      tip.style.transform = `translateY(${share * 100}%)`;
+    };
+    const queue = () => {
+      raf ||= requestAnimationFrame(draw);
+    };
+    const watcher = new IntersectionObserver(([entry]) => {
+      queue();
+      if (entry.isIntersecting) window.addEventListener("scroll", queue, { passive: true });
+      else window.removeEventListener("scroll", queue);
+    });
+    // Opening an entry makes the trail longer
+    const resizer = new ResizeObserver(queue);
+    watcher.observe(box);
+    resizer.observe(box);
+    return () => {
+      cancelAnimationFrame(raf);
+      watcher.disconnect();
+      resizer.disconnect();
+      window.removeEventListener("scroll", queue);
+    };
+  }, []);
 
   return (
     <Section id="experience" className="bg-petal">
@@ -33,7 +54,9 @@ export default function Experience() {
         <div aria-hidden="true" className="absolute bottom-0 left-3 top-0 w-1 bg-[#f2b3cb] sm:left-6">
           <div className="trail-done h-full origin-top bg-bloom" />
         </div>
-        <div aria-hidden="true" className="trail-tip px-box px-thin absolute left-3 top-0 z-10 !m-0 size-3 -translate-x-1 bg-bloom sm:left-6" />
+        <div aria-hidden="true" className="trail-tip pointer-events-none absolute bottom-0 left-3 top-0 z-10 sm:left-6">
+          <div className="px-box px-thin !m-0 size-3 -translate-x-1 bg-bloom" />
+        </div>
         <ol className="space-y-3">
           {ENTRIES.map((entry, i) => (
             <li key={entry.title + entry.date}>

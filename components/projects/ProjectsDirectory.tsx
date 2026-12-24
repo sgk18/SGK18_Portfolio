@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState, useRef } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, ExternalLink, Github, Search, X } from "lucide-react";
 import type { Project, ProjectCategory } from "@/data/projects";
 import { caseStudies } from "@/data/caseStudies";
 import { trackProjectView } from "@/lib/analytics/track";
-import { gsap, useGSAP, NB_EASE } from "@/lib/utils/motion";
 
 interface ProjectsDirectoryProps {
   readonly projects: readonly Project[];
@@ -18,14 +17,12 @@ const CATEGORIES: readonly ("All" | ProjectCategory)[] = [
   "Full-Stack",
   "Mobile & PWA",
   "Frontend",
-  "Systems & Graphics",
   "Research",
 ];
 
 export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
   const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
   const [query, setQuery] = useState("");
-  const gridRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -39,28 +36,6 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
       );
     });
   }, [projects, selectedCategory, query]);
-
-  useGSAP(
-    () => {
-      if (filtered.length === 0) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          ".directory-card",
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.28,
-            stagger: 0.035,
-            ease: NB_EASE,
-            clearProps: "transform,opacity",
-          }
-        );
-      });
-    },
-    { dependencies: [selectedCategory, query], scope: gridRef }
-  );
 
   return (
     <div className="space-y-8">
@@ -138,11 +113,12 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
           </button>
         </div>
       ) : (
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((project, i) => (
             <article
               key={project.id}
-              className="directory-card bg-card px-box px-thin transition-all p-5 flex flex-col gap-4"
+              className="rise bg-card px-box px-thin p-5 flex flex-col gap-4"
+              style={{ animationDelay: `${i * 35}ms` }}
             >
               <div
                 className={`relative w-full aspect-video overflow-hidden px-box px-thin ${

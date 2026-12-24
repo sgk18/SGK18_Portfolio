@@ -7,6 +7,7 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
+  preload: false, // only used in the console and diagrams
 });
 
 const handjet = Handjet({
@@ -25,6 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: false, // only used in the console and diagrams
 });
 
 export const metadata: Metadata = {
@@ -35,12 +37,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Suryachalam V M" }],
   icons: {
     icon: [
-      { url: "/logo.png", sizes: "any", type: "image/png" },
-      { url: "/logo.png", sizes: "32x32", type: "image/png" },
-      { url: "/logo.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
   openGraph: {

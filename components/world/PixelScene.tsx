@@ -2,65 +2,101 @@
 
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/utils/motion";
-import { loadArt, Scene, sceneSize, type TimeOfDay } from "./drawScene";
+import {
+  CLOUDS, cloudPath, EDGE, loadArt, MovingLayer, paintEdge, paintLand, paintSky, sceneSize, type Art, type TimeOfDay,
+} from "./drawScene";
 
-const FRAME_MS = 1000 / 30;
+/** Skips frames on very fast screens. 60 to 100 a second looks the same and costs less. */
+const MIN_FRAME_MS = 9.5;
+const STILL_AT = 4;
 
 /** The animated landscape behind the first and last screens. Decorative. */
 export default function PixelScene({ time }: { time: TimeOfDay }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sceneRef = useRef<Scene | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const box = canvas?.parentElement;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !box || !ctx) return;
-
+    const box = boxRef.current;
+    if (!box) return;
+    const [sky, land, front, edge] = [...box.querySelectorAll("canvas")];
+    const clouds = [...box.querySelectorAll<HTMLElement>("[data-cloud]")];
     const still = prefersReducedMotion();
-    let size = sceneSize(box.clientWidth, box.clientHeight);
+
+    let art: Art | null = null;
+    let moving: MovingLayer | null = null;
+    let drifts: Animation[] = [];
     let raf = 0;
     let lastFrame = 0;
     let visible = false;
     let disposed = false;
+    let fitted = "";
 
-    const paint = (ms: number) => {
-      sceneRef.current?.draw(ms / 1000);
-    };
     const loop = (ms: number) => {
       raf = requestAnimationFrame(loop);
-      if (ms - lastFrame < FRAME_MS - 2) return;
+      if (ms - lastFrame < MIN_FRAME_MS) return;
       lastFrame = ms;
-      paint(ms);
+      moving?.draw(ms / 1000);
     };
+
     const update = () => {
       cancelAnimationFrame(raf);
-      raf = 0;
-      if (!sceneRef.current || disposed) return;
-      if (still) paint(4000);
-      else if (visible) raf = requestAnimationFrame(loop);
+      const play = visible && !still && !disposed;
+      drifts.forEach((drift) => (play ? drift.play() : drift.pause()));
+      if (play && moving) raf = requestAnimationFrame(loop);
     };
+
     const fit = () => {
-      size = sceneSize(box.clientWidth, box.clientHeight);
-      canvas.width = size.width;
-      canvas.height = size.height;
-      canvas.style.width = `${size.width * size.scale}px`;
-      canvas.style.height = `${size.height * size.scale}px`;
-      sceneRef.current?.resize(size);
-      if (sceneRef.current) paint(still ? 4000 : performance.now());
+      if (!art) return;
+      const size = sceneSize(box.clientWidth, box.clientHeight, window.devicePixelRatio);
+      const key = JSON.stringify(size);
+      if (key === fitted) return;
+      fitted = key;
+
+      const { width, height, scale, detail, movingTop } = size;
+      const place = (canvas: HTMLCanvasElement, y: number, rows: number, density = 1) => {
+        canvas.width = width * density;
+        canvas.height = rows * density;
+        canvas.style.cssText = `top:${y * scale}px;width:${width * scale}px;height:${rows * scale}px`;
+        return canvas.getContext("2d");
+      };
+      const skyCtx = place(sky, 0, height);
+      const landCtx = place(land, 0, height);
+      const frontCtx = place(front, movingTop, height - movingTop, detail);
+      const edgeCtx = place(edge, time === "day" ? height - EDGE : 0, EDGE);
+      if (!skyCtx || !landCtx || !frontCtx || !edgeCtx) return;
+      paintSky(skyCtx, art, time, size);
+      paintLand(landCtx, art, size);
+      paintEdge(edgeCtx, time, size);
+
+      if (moving) moving.size = size;
+      else moving = new MovingLayer(frontCtx, art, time, size);
+      moving.draw(still ? STILL_AT : performance.now() / 1000);
+
+      const path = cloudPath(size);
+      drifts.forEach((drift) => drift.cancel());
+      drifts = clouds.map((cloud, i) => {
+        const { width: w, height: h, y, start, speed } = CLOUDS[i];
+        cloud.style.cssText = `width:${w * scale}px;height:${h * scale}px;top:${(path.top + y) * scale}px;background-image:url(/world/${time}-${CLOUDS[i].file}.png)`;
+        const duration = (path.length / speed) * 1000;
+        const drift = cloud.animate(
+          [{ transform: `translate3d(${path.from * scale}px,0,0)` }, { transform: `translate3d(${path.to * scale}px,0,0)` }],
+          { duration, iterations: Infinity },
+        );
+        drift.currentTime = start * duration;
+        return drift;
+      });
+      update();
     };
+
     const resizer = new ResizeObserver(fit);
     const watcher = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
     });
-    fit();
     loadArt(time)
-      .then((art) => {
+      .then((loaded) => {
         if (disposed) return;
-        sceneRef.current = new Scene(ctx, art, time, size);
+        art = loaded;
         fit();
-        update();
       })
       .catch(() => {});
     resizer.observe(box);
@@ -69,15 +105,19 @@ export default function PixelScene({ time }: { time: TimeOfDay }) {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      drifts.forEach((drift) => drift.cancel());
       resizer.disconnect();
       watcher.disconnect();
-      sceneRef.current = null;
     };
   }, [time]);
 
   return (
-    <div className={`absolute inset-0 overflow-hidden ${time === "day" ? "scene-day" : "scene-dusk"}`}>
-      <canvas ref={canvasRef} aria-hidden="true" className="pixelated max-w-none" />
+    <div ref={boxRef} aria-hidden="true" className={`scene absolute inset-0 overflow-hidden ${time === "day" ? "scene-day" : "scene-dusk"}`}>
+      <canvas />
+      {CLOUDS.map(({ file }) => <div key={file} data-cloud="" />)}
+      <canvas />
+      <canvas />
+      <canvas />
     </div>
   );
 }

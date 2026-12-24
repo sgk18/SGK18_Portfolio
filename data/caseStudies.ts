@@ -174,12 +174,12 @@ export const caseStudies: Record<string, CaseStudy> = {
         why: 'Runs deadline scans, daily brief emails at 8:00 AM IST, and evening summaries at 8:00 PM IST on a schedule — no separate worker process or job queue needed. Configured via vercel.json cron expressions with a CRON_SECRET header for protection.',
       },
       {
-        name: 'Canvas pixel scenes and Phaser',
-        why: 'The morning and dusk landscapes are original pixel art drawn by a Python script and animated on a 2D canvas at 30 frames per second. They pause when off screen and show a still frame for visitors who prefer reduced motion. The /play page is a separate Phaser game driven by page scroll, and Phaser is only downloaded there.',
+        name: 'Layered pixel scenes',
+        why: 'The morning and dusk landscapes are original pixel art painted by a Python script. Sky and land are painted once, clouds move on the compositor, and only the moving parts are redrawn on a canvas at up to the screen\'s own frame rate. Everything pauses off screen and stays still for visitors who prefer reduced motion.',
       },
       {
-        name: 'GSAP + Lenis',
-        why: 'ScrollTrigger brings each section in as you reach it and fills in the experience timeline. Lenis smooths page scrolling. Both respect the reduced motion setting.',
+        name: 'Browser APIs + Lenis',
+        why: 'IntersectionObserver and the Web Animations API bring each section in and pause anything off screen, so no animation library is shipped. Lenis smooths page scrolling. Both respect the reduced motion setting.',
       },
       {
         name: 'Pixel Design System',
@@ -239,7 +239,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: 'Live Site', url: 'https://suryachalam.vercel.app' },
       { label: 'Admin Console', url: 'https://suryachalam.vercel.app/admin' },
     ],
-    tags: ['Next.js 16', 'TypeScript', 'Prisma', 'Turso', 'LibSQL', 'Resend', 'TanStack Query', 'Phaser', 'GSAP', 'Vercel Cron', 'Canvas'],
+    tags: ['Next.js 16', 'TypeScript', 'Prisma', 'Turso', 'LibSQL', 'Resend', 'TanStack Query', 'Vercel Cron', 'Canvas'],
   },
 
   'socio-website': {

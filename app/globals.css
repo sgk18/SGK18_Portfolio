@@ -134,6 +134,18 @@ section[id],
   image-rendering: pixelated;
 }
 
+/* Stacked layers of the landscape, placed by PixelScene. */
+.scene > * {
+  position: absolute;
+  left: 0;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.scene > [data-cloud] {
+  background-size: 100% 100%;
+}
+
 .scene-day {
   background: linear-gradient(#4596dc, #cce6f3 72%, #50a14b 78%);
 }
@@ -252,15 +264,23 @@ section[id],
   font-weight: 600;
 }
 
-/* 16 frames side by side. Holds one good frame when motion is off. */
+/* 48 frames side by side, moved by IconPlayer. Shows one good frame until then. */
 .sheet {
   position: absolute;
   left: 0;
   top: 0;
-  width: 1280px;
+  width: 3840px;
   max-width: none;
   height: 80px;
   transform: translateX(-75%);
+}
+
+.reveal-wait {
+  opacity: 0;
+}
+
+.route-sweep {
+  transform: scaleX(0);
 }
 
 /* Sprite sheets play by stepping the background one frame at a time. */
@@ -279,13 +299,16 @@ section[id],
     animation: sprite-play var(--time, 0.9s) steps(var(--n)) infinite;
   }
 
-  .sheet {
-    animation: sheet-play 1.9s steps(16) infinite;
-    animation-delay: calc(var(--i) * -0.37s);
+  .rise {
+    animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .route-sweep {
+    animation: sweep 0.4s ease-out;
   }
 
   .blink {
-    animation: blink 1.4s steps(1, end) infinite;
+    animation: blink 1.4s steps(1, end) 12;
   }
 }
 
@@ -295,9 +318,12 @@ section[id],
   }
 }
 
-@keyframes sheet-play {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes sweep {
+  from { transform: scaleX(1); }
 }
 
 @keyframes blink {

@@ -1,31 +1,38 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/utils/motion";
+import { useEffect, useRef } from "react";
+import { prefersReducedMotion } from "@/lib/utils/motion";
 
-/** Brings its children up in a few pixel-like steps the first time they are seen. */
+/** Lets its content glide up into place the first time it is seen. */
 export default function Reveal({ children, className, stagger = false }: { children: React.ReactNode; className?: string; stagger?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Content already on screen, or above it, stays put
-        if (el.getBoundingClientRect().top < window.innerHeight) return;
-        gsap.from(stagger ? el.children : el, {
-          y: 32,
-          opacity: 0,
-          duration: 0.5,
-          ease: "steps(6)",
-          stagger: stagger ? 0.08 : 0,
-          clearProps: "transform,opacity",
-          scrollTrigger: { trigger: el, start: "top 86%", once: true },
-        });
+
+  useEffect(() => {
+    const el = ref.current;
+    // Content already on screen, or above it, stays put
+    if (!el || prefersReducedMotion() || el.getBoundingClientRect().top < window.innerHeight) return;
+    const items = stagger ? ([...el.children] as HTMLElement[]) : [el];
+    items.forEach((item) => item.classList.add("reveal-wait"));
+    const show = () => {
+      watcher.disconnect();
+      items.forEach((item, i) => {
+        item.classList.remove("reveal-wait");
+        item.animate(
+          [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }],
+          { duration: 650, delay: i * 70, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
+        );
       });
-    },
-    { scope: ref },
-  );
+    };
+    const watcher = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting || entry.boundingClientRect.top < 0) && show(),
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    watcher.observe(el);
+    return () => {
+      watcher.disconnect();
+      items.forEach((item) => item.classList.remove("reveal-wait"));
+    };
+  }, [stagger]);
+
   return <div ref={ref} className={className}>{children}</div>;
 }

@@ -2,7 +2,6 @@ export type ProjectCategory =
   | "Full-Stack"
   | "Mobile & PWA"
   | "Frontend"
-  | "Systems & Graphics"
   | "Research";
 
 export interface Project {
@@ -43,7 +42,7 @@ export const projects: readonly Project[] = [
     category: "Full-Stack",
     image: "/shots/portfolio.webp",
     imageFit: "cover",
-    tags: ["Next.js 16", "TypeScript", "Prisma", "Turso (LibSQL)", "Resend", "TanStack Query", "GSAP", "Phaser"],
+    tags: ["Next.js 16", "TypeScript", "Prisma", "Turso (LibSQL)", "Resend", "TanStack Query", "Canvas"],
     github: "https://github.com/sgk18/SGK18_Portfolio",
     live: "https://suryachalam.vercel.app",
     featured: true,
@@ -132,50 +131,5 @@ export const projects: readonly Project[] = [
     tags: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "TypeScript", "PWA"],
     github: "https://github.com/sgk18/Centre-for-Peace-Praxis",
     live: "https://sgk18.github.io/CPP",
-  },
-  {
-    id: "studio-tfa",
-    title: "Studio TFA",
-    description:
-      "Creative studio e-commerce platform — modular frontend architecture, adaptive layouts, built for a freelance client.",
-    category: "Frontend",
-    previewLabel: "STUDIO TFA",
-    tags: ["React", "TypeScript", "Tailwind CSS"],
-    github: "https://github.com/sgk18/Studio-TFA",
-    live: "#",
-  },
-  {
-    id: "aegis",
-    title: "Aegis",
-    description:
-      "Modular productivity platform with a highly scalable frontend architecture and integrated backend database.",
-    category: "Full-Stack",
-    previewLabel: "AEGIS WEB",
-    tags: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
-    github: "https://github.com/sgk18/aegis-web",
-    live: "#",
-  },
-  {
-    id: "arcadia",
-    title: "Arcadia RPG",
-    description:
-      "Fantasy RPG in two layers: native C with custom DSA (linked lists, graphs, priority queues, circular buffers) and Win32 GUI, plus a browser port via Next.js API and HTML5 Canvas renderer.",
-    category: "Systems & Graphics",
-    previewLabel: "ARCADIA C99 + CANVAS",
-    tags: ["C99", "Win32 API", "Next.js", "TypeScript", "HTML5 Canvas"],
-    github: "https://github.com/sgk18/Arcadia",
-    live: "#",
-  },
-  {
-    id: "techleons",
-    title: "Techleons Event Platform",
-    description:
-      "Immersive Stranger Things-themed event landing page — custom cursor, canvas particle effects, glitch text, flashlight effect, and CRT overlay.",
-    category: "Frontend",
-    image: "/shots/techleons.webp",
-    imageFit: "cover",
-    tags: ["Next.js", "TypeScript", "React Context", "Framer Motion", "Tailwind CSS"],
-    github: "https://github.com/sgk18/Techleons",
-    live: "https://techleons-weld.vercel.app",
   },
 ];

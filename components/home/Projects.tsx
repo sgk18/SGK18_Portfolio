@@ -11,7 +11,6 @@ const PICKS: { id: string; name: string; text: string }[] = [
   { id: "facultyapp", name: "FacultyApp", text: "Flutter app and web portal for college staff workflows." },
   { id: "atlas-portfolio", name: "This site", text: "The portfolio you're on, plus Atlas, the private career dashboard behind it." },
   { id: "cpp", name: "Centre for Peace Praxis", text: "Official site for a university peace research centre." },
-  { id: "techleons", name: "Techleons", text: "Stranger Things themed landing page for a tech event." },
 ];
 
 export default function Projects() {
@@ -27,7 +26,7 @@ export default function Projects() {
           return (
             <article key={pick.id} className="group">
               {/* Game cartridge */}
-              <div className="px-box bg-ink px-4 pb-5 pt-3 transition-transform duration-150 ease-[steps(3)] group-hover:-translate-y-2">
+              <div className="px-box bg-ink px-4 pb-5 pt-3 transition-transform duration-300 ease-out group-hover:-translate-y-2">
                 <div aria-hidden="true" className="mx-auto mb-3 flex w-3/5 flex-col gap-1">
                   <i className="h-1 bg-[#4c4270]" /><i className="h-1 bg-[#4c4270]" /><i className="h-1 bg-[#4c4270]" />
                 </div>
@@ -56,8 +55,8 @@ export default function Projects() {
             </article>
           );
         })}
+        <p className="self-center lg:text-center"><Link href="/projects" className="px-btn">All {projects.length} projects</Link></p>
       </Reveal>
-      <p className="mt-12"><Link href="/projects" className="px-btn">All {projects.length} projects</Link></p>
     </Section>
   );
 }

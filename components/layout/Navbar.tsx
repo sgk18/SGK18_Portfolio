@@ -48,7 +48,6 @@ export default function Navbar() {
           </Link>
           <ul className="hidden items-center gap-2 lg:flex">{links}</ul>
           <div className="flex items-center gap-1">
-            <Link href="/play" className="px-btn px-btn-sm">Play</Link>
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" onClick={trackResumeDownload} className="px-btn px-btn-sm px-btn-main hidden sm:inline-flex">
               Resume
             </a>

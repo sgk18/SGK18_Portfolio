@@ -9,7 +9,6 @@ export default function Footer() {
           <li><a className="hover:text-bloom" href="https://github.com/sgk18" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a className="hover:text-bloom" href="https://linkedin.com/in/suryachalam" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><Link className="hover:text-bloom" href="/projects">All projects</Link></li>
-          <li><Link className="hover:text-bloom" href="/play">Night city game</Link></li>
         </ul>
       </div>
     </footer>
