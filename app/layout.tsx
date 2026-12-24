@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Handjet, Hanken_Grotesk, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import LenisProvider from "@/components/providers/LenisProvider";
-import IntroLoader from "@/components/ui/IntroLoader";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-heading",
+  display: "swap",
+});
+
+const handjet = Handjet({
+  subsets: ["latin"],
+  variable: "--font-handjet",
+  display: "swap",
+});
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -17,11 +28,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Surya | Software Engineer",
+  title: "Suryachalam V M | Full-stack product engineer",
   description:
-    "Personal portfolio of Surya — Software Engineer specializing in building scalable web applications and digital experiences.",
+    "Portfolio of Suryachalam V M, a full-stack product engineer in Bengaluru who builds web and mobile products end to end.",
   keywords: ["Software Engineer", "Full Stack Developer", "React", "Next.js", "Portfolio"],
-  authors: [{ name: "Surya" }],
+  authors: [{ name: "Suryachalam V M" }],
   icons: {
     icon: [
       { url: "/logo.png", sizes: "any", type: "image/png" },
@@ -33,8 +44,8 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "Surya | Software Engineer",
-    description: "Building scalable web applications and digital experiences.",
+    title: "Suryachalam V M | Full-stack product engineer",
+    description: "Web and mobile products, built end to end in Bengaluru.",
     type: "website",
   },
 };
@@ -45,9 +56,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen bg-white text-[#0A0A0A] font-sans antialiased">
-        <IntroLoader />
+    <html lang="en" className={`${handjet.variable} ${hanken.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen bg-paper text-ink font-sans antialiased">
         <LenisProvider />
         {children}
       </body>

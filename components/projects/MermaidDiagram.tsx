@@ -19,15 +19,18 @@ export default function MermaidDiagram({ chart, id }: MermaidDiagramProps) {
         if (cancelled) return;
         mermaid.default.initialize({
           startOnLoad: false,
-          theme: "default",
+          theme: "base",
           themeVariables: {
             background: "#ffffff",
-            primaryColor: "#fff5f5",
-            primaryTextColor: "#0a0a0a",
-            primaryBorderColor: "#0a0a0a",
-            lineColor: "#e3000f",
-            secondaryColor: "#ffffff",
-            tertiaryColor: "#ffffff",
+            primaryColor: "#ffdfe9",
+            primaryTextColor: "#231b3e",
+            primaryBorderColor: "#231b3e",
+            lineColor: "#b8286a",
+            secondaryColor: "#fff4f0",
+            tertiaryColor: "#fff4f0",
+            clusterBkg: "#fff4f0",
+            clusterBorder: "#231b3e",
+            edgeLabelBackground: "#fffcfa",
           },
         });
         return mermaid.default.render(id, chart.trim());
@@ -41,7 +44,7 @@ export default function MermaidDiagram({ chart, id }: MermaidDiagramProps) {
         if (ref.current && !cancelled) {
           ref.current.textContent = "";
           const pre = document.createElement("pre");
-          pre.className = "text-xs font-mono text-[#0A0A0A] p-4 overflow-auto w-full";
+          pre.className = "text-xs font-mono text-ink p-4 overflow-auto w-full";
           pre.textContent = chart;
           ref.current.appendChild(pre);
         }
@@ -55,7 +58,7 @@ export default function MermaidDiagram({ chart, id }: MermaidDiagramProps) {
   return (
     <div
       ref={ref}
-      className="bg-white rounded-none border-2 border-[#0A0A0A] p-4 overflow-auto min-h-[120px] flex items-center justify-center shadow-[4px_4px_0px_#0A0A0A]"
+      className="bg-card px-box px-thin p-4 overflow-auto min-h-[120px] flex items-center justify-center"
     />
   );
 }

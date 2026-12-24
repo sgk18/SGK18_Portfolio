@@ -68,7 +68,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
       <div
         ref={sweepRef}
         aria-hidden="true"
-        className="fixed top-16 left-0 right-0 h-[3px] bg-[#E3000F] z-[45] pointer-events-none origin-right opacity-0"
+        className="fixed top-16 left-0 right-0 h-[3px] bg-bloom z-[45] pointer-events-none origin-right opacity-0"
       />
       <div ref={containerRef}>{children}</div>
     </>

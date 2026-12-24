@@ -1,8 +1,9 @@
 import crypto from 'crypto';
 import { NextRequest } from 'next/server';
-import { Resend } from 'resend';
 import { db } from '@/lib/db/db';
 import { prisma } from '@/lib/db/prisma';
+import { ownerEmail, senderEmail } from '@/lib/email/contactEmails';
+import { OWNER_EMAIL, sendMail } from '@/lib/email/sendMail';
 
 // In-memory rate limiter
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -49,13 +50,18 @@ export async function POST(req: NextRequest) {
     }
 
     // Validation
+    const optional = [company, role, linkedin].filter((v) => v !== undefined);
+    if (![name, email, subject, message, ...optional].every((v) => typeof v === 'string')) {
+      return Response.json({ error: 'Invalid input.' }, { status: 400 });
+    }
     if (!name || !email || !subject || !message) {
       return Response.json({ error: 'All fields are required.' }, { status: 400 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return Response.json({ error: 'Invalid email address.' }, { status: 400 });
     }
-    if (name.length > 100 || subject.length > 200 || message.length > 5000) {
+    if (name.length > 100 || subject.length > 200 || message.length > 5000 || email.length > 254 ||
+      optional.some((v) => v.length > 200)) {
       return Response.json({ error: 'Input exceeds maximum allowed length.' }, { status: 400 });
     }
 
@@ -63,9 +69,10 @@ export async function POST(req: NextRequest) {
     let contact: any = null;
     let conversation: any = null;
     let dbMessage: any = null;
+    let saved = false;
 
     try {
-      const saved = await db.saveContactSubmission(
+      const record = await db.saveContactSubmission(
         name,
         email,
         subject,
@@ -74,9 +81,10 @@ export async function POST(req: NextRequest) {
         role,
         linkedin
       );
-      contact = saved.contact;
-      conversation = saved.conversation;
-      dbMessage = saved.message;
+      contact = record.contact;
+      conversation = record.conversation;
+      dbMessage = record.message;
+      saved = true;
 
       // Track analytics (best-effort)
       try {
@@ -93,83 +101,58 @@ export async function POST(req: NextRequest) {
       dbMessage = { id: `${tsId}-msg` };
     }
 
-    // Send emails if Resend is configured
-    const apiKey = process.env.RESEND_API_KEY;
-    const fromDomain = process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>';
-    const replyToEmail = process.env.RESEND_INBOUND_EMAIL || 'suryachalam18@gmail.com';
+    const details = { name, email, subject, message, company, role, linkedin };
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin;
 
-    if (apiKey) {
-      const resend = new Resend(apiKey);
-
-      // 1. Confirm to sender (this will set the message-id they reply to)
-      const confirmEmail = await resend.emails.send({
-        from: fromDomain,
-        to: [email],
-        replyTo: replyToEmail,
-        subject: `Re: ${subject}`,
-        html: `
-          <div style="font-family: sans-serif; max-width: 600px; color: #1e293b; line-height: 1.6;">
-            <h2 style="color: #6366f1; font-weight: 700; margin-bottom: 24px;">Thanks for reaching out!</h2>
-            <p>Hi ${name},</p>
-            <p>I have received your message and will get back to you as soon as possible.</p>
-            
-            <div style="background-color: #f8fafc; border-left: 4px solid #6366f1; padding: 16px; margin: 24px 0; border-radius: 4px;">
-              <p style="margin: 0; font-weight: 600; font-size: 14px; color: #475569;">Your message:</p>
-              <p style="margin: 8px 0 0 0; color: #64748b; font-style: italic; white-space: pre-wrap;">${message}</p>
-            </div>
-            
-            <p style="margin-top: 24px;">Best regards,<br/><strong>Suryachalam V M</strong></p>
-            <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 32px 0;" />
-            <p style="font-size: 11px; color: #94a3b8; text-align: center;">
-              This conversation is managed via Surya's Recruiter CRM. You can reply directly to this email to thread future messages.
-            </p>
-          </div>
-        `,
-      });
-
-      // Save the email message ID of this confirmation email (best-effort)
-      // We will match inbound replies' In-Reply-To header with this ID!
-      if (confirmEmail.data?.id) {
-        try {
-          if (dbMessage?.id && typeof prisma?.message?.update === 'function') {
-            await prisma.message.update({
-              where: { id: dbMessage.id },
-              data: { emailMessageId: confirmEmail.data.id },
-            });
-          }
-        } catch (prErr) {
-          console.error('Failed to save emailMessageId to DB:', prErr);
-        }
-      }
-
-      // 2. Notify Surya
-      await resend.emails.send({
-        from: fromDomain,
-        to: ['suryachalam18@gmail.com'],
-        replyTo: email,
-        subject: `[CRM] New Thread: ${name} (${company || 'No Company'}) - ${subject}`,
-        html: `
-          <div style="font-family: sans-serif; max-width: 600px; color: #1e293b;">
-            <h2 style="color: #6366f1; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">New CRM Lead</h2>
-            <p><strong>Recruiter Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Company:</strong> ${company || 'N/A'}</p>
-            <p><strong>Role:</strong> ${role || 'N/A'}</p>
-            <p><strong>LinkedIn:</strong> ${linkedin || 'N/A'}</p>
-            <p><strong>Subject:</strong> ${subject}</p>
-            <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; margin-top: 20px; white-space: pre-wrap;">${message}</div>
-            <p style="margin-top: 25px;">
-              <a href="${process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin}/admin/crm?id=${contact.id}" 
-                 style="background: #6366f1; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
-                Open in CRM Dashboard
-              </a>
-            </p>
-          </div>
-        `,
-      });
+    // 1. Copy to Suryachalam. Reply goes straight to the sender.
+    let ownerNotified = false;
+    try {
+      await sendMail(
+        {
+          ...ownerEmail(details, saved ? `${appUrl}/admin/crm?id=${contact.id}` : undefined),
+          to: OWNER_EMAIL,
+          replyTo: email,
+        },
+        'resend'
+      );
+      ownerNotified = true;
+    } catch (mailErr) {
+      console.error('Owner notification failed:', mailErr);
     }
 
-    return Response.json({ success: true, contactId: contact.id });
+    // Neither stored nor delivered: say so, so the message is not lost silently.
+    if (!saved && !ownerNotified) {
+      return Response.json(
+        { error: `Your message could not be sent. Please email ${OWNER_EMAIL} directly.` },
+        { status: 502 }
+      );
+    }
+
+    // 2. Copy to the sender
+    let confirmationSent = false;
+    try {
+      const emailId = await sendMail(
+        {
+          ...senderEmail(details),
+          to: email,
+          replyTo: process.env.RESEND_INBOUND_EMAIL || OWNER_EMAIL,
+        },
+        'gmail'
+      );
+      confirmationSent = true;
+
+      // Saved so inbound replies can be matched to this thread (best-effort)
+      if (saved) {
+        await prisma.message.update({
+          where: { id: dbMessage.id },
+          data: { emailMessageId: emailId },
+        });
+      }
+    } catch (mailErr) {
+      console.error('Sender confirmation failed:', mailErr);
+    }
+
+    return Response.json({ success: true, contactId: contact.id, confirmationSent });
   } catch (err) {
     console.error('Contact API error:', err);
     return Response.json({ error: 'Internal server error.' }, { status: 500 });

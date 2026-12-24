@@ -12,13 +12,21 @@
   --shadow-nb-md: 6px 6px 0px #0A0A0A;
   --shadow-nb-lg: 8px 8px 0px #0A0A0A;
   
+  --color-ink: #231b3e;
+  --color-soft: #5b5273;
+  --color-paper: #fff4f0;
+  --color-card: #fffcfa;
+  --color-petal: #ffdfe9;
+  --color-bloom: #b8286a;
+  --color-leaf: #23683a;
+
+  --font-pixel: var(--font-handjet), ui-monospace, monospace;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   
   --color-background: #FFFFFF;
   --color-foreground: #0A0A0A;
-  --color-card: #FFFFFF;
   --color-border: #0A0A0A;
   --color-muted: #666666;
   --color-accent: #E3000F;
@@ -45,19 +53,19 @@ html {
 }
 
 body {
-  background-color: #FFFFFF;
-  color: #0A0A0A;
-  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  background-color: #fff4f0;
+  color: #231b3e;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background-color: rgb(227 0 15 / 0.2);
-  color: #0A0A0A;
+  background-color: #f28fbc;
+  color: #231b3e;
 }
 
 :focus-visible {
-  outline: 2px solid #E3000F;
-  outline-offset: 2px;
+  outline: 3px solid #b8286a;
+  outline-offset: 5px;
 }
 
 ::-webkit-scrollbar {
@@ -65,15 +73,14 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFFFFF;
-  border-left: 2px solid #0A0A0A;
+  background: #fff4f0;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #E3000F;
-  border: 2px solid #0A0A0A;
+  background-color: #231b3e;
+  border: 2px solid #fff4f0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #FF1A1A;
+  background-color: #b8286a;
 }
 
 @layer utilities {
@@ -107,36 +114,6 @@ body {
     border: 2px solid #0A0A0A;
   }
 
-  /* Contact form specific adjustments to normalize inputs and autofill */
-  .contact-form input,
-  .contact-form textarea {
-    background-color: var(--color-nb-surface);
-    border: 2px solid var(--color-nb-border);
-    color: var(--color-foreground);
-    -webkit-text-fill-color: var(--color-foreground);
-  }
-
-  /* Remove browser autofill background color (Chrome/Edge/Safari) */
-  input:-webkit-autofill,
-  textarea:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0px 1000px var(--color-nb-surface) inset !important;
-    box-shadow: 0 0 0px 1000px var(--color-nb-surface) inset !important;
-    -webkit-text-fill-color: var(--color-foreground) !important;
-  }
-
-  .contact-form input:focus,
-  .contact-form textarea:focus {
-    outline: none;
-    border-color: var(--color-nb-red);
-    box-shadow: 6px 6px 0 0 var(--color-nb-black);
-  }
-
-  .contact-form .contact-submit {
-    border: 2px solid var(--color-nb-border);
-    background-color: var(--color-nb-red);
-    color: white;
-  }
-
   /* Neo-Brutalist Admin Console Specific Overrides */
   .admin-console-container,
   .admin-console-container * {
@@ -145,3 +122,184 @@ body {
 }
 
 
+
+/* ── Pixel world ───────────────────────────────────────────────────────── */
+
+section[id],
+[data-anchor] {
+  scroll-margin-top: 96px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.scene-day {
+  background: linear-gradient(#4596dc, #cce6f3 72%, #50a14b 78%);
+}
+
+.scene-dusk {
+  background: linear-gradient(var(--color-paper) 2px, #2a2352 2px, #d0647f 66%, #22324c 78%);
+}
+
+@layer components {
+/* A border whose corners are missing one pixel. */
+.px-box {
+  --px: 3px;
+  --line: var(--color-ink);
+  margin: var(--px);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--line),
+    0 var(--px) 0 0 var(--line),
+    calc(var(--px) * -1) 0 0 0 var(--line),
+    var(--px) 0 0 0 var(--line);
+}
+
+.px-thin {
+  --px: 2px;
+}
+
+.px-btn {
+  --px: 3px;
+  --edge: rgb(35 27 62 / 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: var(--px);
+  padding: 0.6rem 1.1rem 0.75rem;
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 -4px 0 0 var(--edge),
+    0 calc(var(--px) * -1) 0 0 var(--color-ink),
+    0 var(--px) 0 0 var(--color-ink),
+    calc(var(--px) * -1) 0 0 0 var(--color-ink),
+    var(--px) 0 0 0 var(--color-ink);
+}
+
+.px-btn:hover {
+  background: var(--color-petal);
+}
+
+.px-btn:active {
+  padding-top: 0.75rem;
+  padding-bottom: 0.6rem;
+  box-shadow:
+    inset 0 4px 0 0 var(--edge),
+    0 calc(var(--px) * -1) 0 0 var(--color-ink),
+    0 var(--px) 0 0 var(--color-ink),
+    calc(var(--px) * -1) 0 0 0 var(--color-ink),
+    var(--px) 0 0 0 var(--color-ink);
+}
+
+.px-btn-main {
+  --edge: rgb(35 27 62 / 0.35);
+  background: var(--color-bloom);
+  color: #fff;
+}
+
+.px-btn-main:hover {
+  background: #cf3a7d;
+}
+
+.px-btn-sm {
+  padding: 0.35rem 0.8rem 0.5rem;
+  font-size: 1.25rem;
+}
+
+.px-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.px-field {
+  width: 100%;
+  border: 2px solid var(--color-ink);
+  background: #fff;
+  padding: 0.6rem 0.75rem;
+  color: var(--color-ink);
+}
+
+.px-field::placeholder {
+  color: #756c8c;
+}
+
+.px-field[aria-invalid="true"] {
+  border-color: var(--color-bloom);
+}
+}
+
+.link {
+  color: var(--color-bloom);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: var(--color-ink);
+}
+
+.font-pixel {
+  font-weight: 600;
+}
+
+/* 16 frames side by side. Holds one good frame when motion is off. */
+.sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  max-width: none;
+  height: 80px;
+  transform: translateX(-75%);
+}
+
+/* Sprite sheets play by stepping the background one frame at a time. */
+.sprite {
+  display: inline-block;
+  flex: none;
+  background-repeat: no-repeat;
+  background-size: calc(var(--w) * var(--n) * 1px) auto;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite {
+    animation: sprite-play var(--time, 0.9s) steps(var(--n)) infinite;
+  }
+
+  .sheet {
+    animation: sheet-play 1.9s steps(16) infinite;
+    animation-delay: calc(var(--i) * -0.37s);
+  }
+
+  .blink {
+    animation: blink 1.4s steps(1, end) infinite;
+  }
+}
+
+@keyframes sprite-play {
+  to {
+    background-position-x: calc(var(--w) * var(--n) * -1px);
+  }
+}
+
+@keyframes sheet-play {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes blink {
+  50% { opacity: 0.25; }
+}

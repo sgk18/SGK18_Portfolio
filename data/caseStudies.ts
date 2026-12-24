@@ -21,7 +21,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   'atlas-portfolio': {
     id: 'atlas-portfolio',
     title: 'Atlas — Portfolio, Recruiter CRM & Career Management Platform',
-    tagline: 'Production-grade career OS — WebGL portfolio + 12-module admin console, two-way CRM, automated deadline engine & privacy-first analytics',
+    tagline: 'Production-grade career OS — pixel-art portfolio + 12-module admin console, two-way CRM, automated deadline engine & privacy-first analytics',
     period: 'May 2026 – Present',
     role: 'Solo Engineer & Designer',
     problem:
@@ -174,16 +174,16 @@ export const caseStudies: Record<string, CaseStudy> = {
         why: 'Runs deadline scans, daily brief emails at 8:00 AM IST, and evening summaries at 8:00 PM IST on a schedule — no separate worker process or job queue needed. Configured via vercel.json cron expressions with a CRON_SECRET header for protection.',
       },
       {
-        name: 'Three.js (WebGL Hyperspeed)',
-        why: 'The 3D hyperspeed background is initialized lazily and runs in a lightweight WebGL canvas using requestAnimationFrame loops. Reduces CPU usage by only running when the canvas is in the viewport.',
+        name: 'Canvas pixel scenes and Phaser',
+        why: 'The morning and dusk landscapes are original pixel art drawn by a Python script and animated on a 2D canvas at 30 frames per second. They pause when off screen and show a still frame for visitors who prefer reduced motion. The /play page is a separate Phaser game driven by page scroll, and Phaser is only downloaded there.',
       },
       {
-        name: 'Framer Motion + GSAP',
-        why: 'Scroll-triggered entry animations via Framer Motion useInView. GSAP choreographs structural reveals and the Command Palette overlay animation. ScrollReveal wrapper isolates animation logic from content components.',
+        name: 'GSAP + Lenis',
+        why: 'ScrollTrigger brings each section in as you reach it and fills in the experience timeline. Lenis smooths page scrolling. Both respect the reduced motion setting.',
       },
       {
-        name: 'Neo-Brutalist Design System',
-        why: 'Custom CSS design language with thick borders, zero border-radius, red/black palette (#E3000F accent), and offset shadow utility (shadow-[4px_4px_0px_#0A0A0A]). The admin console preserves the brutalist aesthetic in both light and dark mode toggle states.',
+        name: 'Pixel Design System',
+        why: 'Notched pixel frames built from box shadows, one pixel display font, and a petal, violet and magenta palette shared by the site and its emails. The admin console keeps its own high-contrast red and black style with light and dark modes.',
       },
     ],
     technicalChallenges: [
@@ -239,7 +239,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: 'Live Site', url: 'https://suryachalam.vercel.app' },
       { label: 'Admin Console', url: 'https://suryachalam.vercel.app/admin' },
     ],
-    tags: ['Next.js 16', 'TypeScript', 'Prisma', 'Turso', 'LibSQL', 'Resend', 'TanStack Query', 'Three.js', 'Framer Motion', 'GSAP', 'Vercel Cron', 'WebGL'],
+    tags: ['Next.js 16', 'TypeScript', 'Prisma', 'Turso', 'LibSQL', 'Resend', 'TanStack Query', 'Phaser', 'GSAP', 'Vercel Cron', 'Canvas'],
   },
 
   'socio-website': {

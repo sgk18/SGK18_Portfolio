@@ -14,7 +14,7 @@
 
 ## Executive Overview
 
-**Atlas** is a production-grade personal portfolio and full-stack career management operating system designed for software engineers. Beyond a standard static developer site, Atlas pairs a high-contrast **Neo-Brutalist WebGL portfolio** with a secured **12-module telemetry dashboard (Atlas Console)**, an integrated **two-way email CRM** with automated inbound threading, and a background **proactive deadline intelligence daemon**.
+**Atlas** is a production-grade personal portfolio and full-stack career management operating system designed for software engineers. Beyond a standard static developer site, Atlas pairs a **hand-animated pixel-art portfolio** with a secured **12-module telemetry dashboard (Atlas Console)**, an integrated **two-way email CRM** with automated inbound threading, and a background **proactive deadline intelligence daemon**.
 
 ### Key System Metrics
 * **Production Status:** Live at [suryachalam.vercel.app](https://suryachalam.vercel.app)
@@ -110,7 +110,7 @@ Beyond Atlas itself, the portfolio surfaces live engineering proof across produc
 | **Two-Way Threading** | Resolves inbound replies to recruiter emails via Resend webhooks using SMTP `In-Reply-To` message identifiers, linking conversations seamlessly. |
 | **Proactive Intelligence** | Background scheduler audits 43 warning windows across applications and hackathons, automatically firing reminders and status transitions. |
 | **Privacy-First Analytics** | Captures real-time visitor telemetry without invasive tracking cookies by hashing remote IPs with SHA-256 and salt. |
-| **Bespoke Visual Craft** | Kinetic Neo-Brutalist UI equipped with 38 custom 2D pixel art skill badges generated with Python and Aseprite. |
+| **Bespoke Visual Craft** | Animated pixel-art landscapes and a scroll-driven Phaser game at `/play`, with 38 custom 2D pixel art skill badges generated with Python and Aseprite. |
 | **Enterprise Data Layer** | Relational schema with 17 Prisma models powered by `@prisma/adapter-libsql` for instant zero-downtime edge failover. |
 
 ---
@@ -126,7 +126,7 @@ flowchart TD
     end
 
     subgraph Presentation & API Layer
-        PublicUI[Public Portfolio UI // WebGL]
+        PublicUI[Public Portfolio UI // Pixel scenes]
         AdminUI[Atlas Console // /admin]
         APIRoute[Serverless Route Handlers]
         SrvAction[Next.js Server Actions]
@@ -326,7 +326,7 @@ Every technology badge on the live site is accompanied by a bespoke 20x20 retro 
 | <img src="public/sprites/skills/nextjs.png" width="18" height="18" /> | **Next.js 16** | Frontend | App Router, Turbopack, Server Actions |
 | <img src="public/sprites/skills/flutter.png" width="18" height="18" /> | **Flutter** | Mobile | Riverpod state, cross-platform apps |
 | <img src="public/sprites/skills/capacitor.png" width="18" height="18" /> | **Capacitor** | Mobile | Native Android plugins, camera, sensors |
-| <img src="public/sprites/skills/tailwindcss.png" width="18" height="18" /> | **Tailwind CSS** | Styling | v4 CSS variables, Neo-brutalist theme |
+| <img src="public/sprites/skills/tailwindcss.png" width="18" height="18" /> | **Tailwind CSS** | Styling | v4 CSS variables, pixel theme |
 | <img src="public/sprites/skills/framermotion.png" width="18" height="18" /> | **Framer Motion** | Animation | Scroll-triggered entry sequences & reveals |
 | <img src="public/sprites/skills/pwa.png" width="18" height="18" /> | **PWA** | Mobile | Offline web apps, web manifest |
 | <img src="public/sprites/skills/serviceworkers.png" width="18" height="18" /> | **Service Workers** | Mobile | Background caching, push event listeners |
@@ -454,7 +454,9 @@ SGK18_Portfolio/
 │   ├── projects/               # ProjectsDirectory, MermaidDiagram
 │   ├── providers/              # LenisProvider (GSAP ticker sync), VisitTracker
 │   ├── sections/               # Hero, About, Skills, EngineeringWorkflow, Experience, Projects, etc.
-│   └── ui/                     # CaseStudyModal, IntroLoader, KineticStrip, ScrollReveal, Hyperspeed
+│   ├── home/                   # Homepage sections
+│   ├── world/                  # Animated day and dusk landscapes
+│   └── game/                   # Phaser game for /play
 ├── data/                       # Typed project, case study & publication registries
 ├── lib/                        # Architecture, Motion & DAL Utilities
 │   ├── db/                     # db.ts & Prisma singleton with LibSQL adapter

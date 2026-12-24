@@ -1,41 +1,27 @@
 import Navbar from "@/components/layout/Navbar";
-import Hero from "@/components/sections/Hero";
-import KineticStrip from "@/components/ui/KineticStrip";
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import EngineeringWorkflow from "@/components/sections/EngineeringWorkflow";
-import Experience from "@/components/sections/Experience";
-import VolunteerLeadership from "@/components/sections/VolunteerLeadership";
-import Projects from "@/components/sections/Projects";
-import Publications from "@/components/sections/Publications";
-import GitHubStats from "@/components/sections/GitHubStats";
-import Certifications from "@/components/sections/Certifications";
-import Philosophy from "@/components/sections/Philosophy";
-import ResumePreview from "@/components/sections/ResumePreview";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/layout/Footer";
 import VisitTracker from "@/components/providers/VisitTracker";
+import About from "@/components/home/About";
+import Contact from "@/components/home/Contact";
+import Experience from "@/components/home/Experience";
+import Hero from "@/components/home/Hero";
+import Projects from "@/components/home/Projects";
+import Research from "@/components/home/Research";
+import Skills from "@/components/home/Skills";
+import Work from "@/components/home/Work";
 
 export default function Home() {
   return (
-    <main className="relative overflow-x-hidden w-full">
+    <main className="relative w-full overflow-x-clip">
       <VisitTracker />
       <Navbar />
       <Hero />
-      <KineticStrip />
-      <About />
-      <Skills />
-      <EngineeringWorkflow />
-      <Experience />
-      <VolunteerLeadership />
+      <Work />
       <Projects />
-      <Publications />
-      <GitHubStats />
-      <Certifications />
-      <Philosophy />
-      <ResumePreview />
+      <Experience />
+      <Research />
+      <Skills />
+      <About />
       <Contact />
-      <Footer />
     </main>
   );
 }

@@ -8,14 +8,14 @@ import ProjectsDirectory from "@/components/projects/ProjectsDirectory";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Projects | Surya",
+  title: "Projects | Suryachalam V M",
   description:
     "Full archive of production platforms, hybrid mobile apps, and engineering projects by Suryachalam V M.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF5F5]">
+    <div className="min-h-screen flex flex-col bg-paper">
       <VisitTracker />
       <Navbar />
       <main className="flex-1 pt-28 pb-20 px-6 md:px-12 lg:px-24">
@@ -23,22 +23,21 @@ export default function ProjectsPage() {
           <div className="space-y-4">
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-2 border-2 border-[#0A0A0A] bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A] hover:bg-[#E3000F] hover:text-white transition-all"
+              className="inline-flex items-center gap-2 px-box px-thin bg-card px-3 py-1.5 font-pixel text-xl text-ink hover:bg-bloom hover:text-white transition-all"
             >
               <ArrowLeft size={14} aria-hidden="true" />
               <span>Back to Home</span>
             </Link>
 
             <div className="flex items-center gap-3">
-              <span className="w-4 h-4 bg-[#E3000F] border-2 border-[#0A0A0A] inline-block" />
-              <h1 className="font-black text-3xl md:text-5xl uppercase tracking-tight text-[#0A0A0A]">
-                ALL PROJECTS
+              <h1 className="font-pixel text-5xl md:text-7xl text-ink">
+                All projects
               </h1>
             </div>
 
-            <p className="text-[#3a3a3a] font-medium max-w-2xl leading-relaxed">
-              Filter by domain or search by stack. Featured systems include full engineering
-              case studies with architecture and database ER diagrams.
+            <p className="text-soft font-medium max-w-2xl leading-relaxed">
+              Filter by type or search by technology. The larger ones have case studies with architecture and
+              database diagrams.
             </p>
           </div>
 
