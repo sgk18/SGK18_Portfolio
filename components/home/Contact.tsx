@@ -90,7 +90,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative flex min-h-screen flex-col justify-between overflow-hidden">
       <PixelScene time="dusk" />
-      <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-32 sm:px-8 md:grid-cols-[1fr_1.05fr] md:pb-28">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-64 pt-32 sm:px-8 md:grid-cols-[1fr_1.05fr] md:pb-72">
         <div className="text-white">
           <h2 className="font-pixel text-7xl leading-[0.85] [text-shadow:4px_4px_0_#231b3e] sm:text-8xl md:text-9xl">Say hello</h2>
           <div className="px-box mt-5 max-w-md bg-ink p-4 sm:p-5">

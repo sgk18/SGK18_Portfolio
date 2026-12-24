@@ -131,60 +131,191 @@ def sky(p):
     return img
 
 
-def vidhana(draw, x, base, p):
-    """A small domed assembly building on the far bank."""
-    dark, mid, light, top = p["stone"]
-    box = lambda a, b, c, d, color: draw.rectangle([x + a, base - b, x + c, base - d], fill=color)
-    box(-46, 16, 46, 0, mid)
-    box(-46, 17, 46, 16, light)
-    for wing in (-46, 34):
-        box(wing, 21, wing + 12, 0, light)
-        box(wing - 1, 22, wing + 13, 21, top)
-        draw.pieslice([x + wing + 2, base - 28, x + wing + 10, base - 18], 180, 360, fill=mid)
-        draw.line([(x + wing + 6, base - 31), (x + wing + 6, base - 28)], fill=dark)
-    for i in range(-31, 33, 4):
-        if abs(i) > 13:
-            box(i, 12, i + 1, 8, dark)
-            box(i, 5, i + 1, 1, dark)
-    box(-14, 24, 14, 0, light)
-    box(-15, 26, 15, 24, top)
-    for i in range(-11, 13, 4):
-        box(i, 21, i + 1, 3, dark)
-    box(-8, 30, 8, 26, mid)
-    draw.pieslice([x - 9, base - 42, x + 9, base - 20], 180, 360, fill=light)
-    draw.pieslice([x - 7, base - 41, x + 1, base - 22], 180, 360, fill=top)
-    box(-1, 45, 1, 41, mid)
-    draw.line([(x, base - 50), (x, base - 45)], fill=dark)
+def blend(a, b, amount):
+    return "#%02x%02x%02x" % tuple(round(u + (v - u) * amount) for u, v in zip(rgb(a), rgb(b)))
 
 
-def city(img, p, night):
-    rng, lamps = np.random.default_rng(21), np.random.default_rng(22)
+def dome(draw, cx, base, r, height, colors, gold):
+    """A bulbous ribbed dome on a lotus ring, lit from the left. Returns the tip's y."""
+    dark, mid, light, top = colors
+    for i in range(height):
+        t = (i + 0.5) / height
+        half = r * (1.06 if 0.1 < t < 0.4 else 1.0) * np.sqrt(max(0, 1 - max(0, (t - 0.25) / 0.75) ** 2.3))
+        half = max(0, round(half))
+        for x in range(-half, half + 1):
+            u = x / max(1, r)
+            color = top if -0.72 < u < -0.3 else light if u < 0.2 else mid if u < 0.72 else dark
+            if r > 8 and half > 3 and abs((u * 3.2) % 1 - 0.5) < 0.13 and i % 5:
+                color = {top: light, light: mid, mid: dark, dark: dark}[color]
+            draw.point((cx + x, base - 1 - i), fill=color)
+    draw.line([(cx - r - 1, base), (cx + r + 1, base)], fill=top)
+    tip = base - height - max(3, r // 2)
+    draw.line([(cx, tip), (cx, base - height)], fill=gold)
+    if r > 8:
+        # Lotus petals, then a round pot under the spire
+        draw.line([(cx - 3, base - height), (cx + 3, base - height)], fill=gold)
+        draw.rectangle([cx - 1, base - height - 3, cx + 1, base - height - 1], fill=gold)
+    return tip
+
+
+def vidhana(draw, cx, base, p, night):
+    """Vidhana Soudha, the domed granite legislature of Bengaluru."""
+    stone = p["stone"]
+    dark, mid, light, top = stone
+    deep = blend(dark, "#1c1840" if night else "#4d4a72", 0.55 if night else 0.7)
+    glass = p["window"] if night else deep
+    gold = "#ffd98a" if night else "#d9a441"
+    lamps = np.random.default_rng(5)
+
+    def box(a, b, c, d, color):
+        """Columns a to c, rows b down to d, counted up from the ground."""
+        draw.rectangle([cx + a, base - b, cx + c, base - d], fill=color)
+
+    def ledge(a, c, y):
+        """A sunshade: a bright lip with its shadow under it."""
+        box(a, y, c, y, top)
+        box(a + 1, y - 1, c - 1, y - 1, dark)
+
+    def arch(x, y, tall):
+        """An arched window two pixels wide."""
+        lit = night and lamps.random() < 0.6
+        box(x, y + tall - 1, x + 1, y, glass if lit else deep)
+        box(x, y + tall, x + 1, y + tall, mid)
+
+    # Wings, three floors each
+    for side in (-1, 1):
+        a, c = sorted((side * 23, side * 65))
+        box(a, 28, c, 3, light if side < 0 else blend(light, mid, 0.45))
+        for floor in (4, 12, 20):
+            for i in range(10):
+                arch(a + 2 + i * 4, floor + 1, 4)
+            ledge(a, c, floor + 7)
+        box(a, 29, c, 29, light)
+        for i in range(a, c, 3):
+            box(i, 30, i, 30, light)
+
+        # Corner tower with a kiosk and dome
+        t = side * 72
+        box(t - 9, 34, t + 9, 3, light)
+        box(t - 9, 34, t - 8, 3, top)
+        box(t + 7, 34, t + 9, 3, mid)
+        for floor in (4, 13, 22):
+            for x in (-5, -1, 3):
+                arch(t + x, floor + 1, 5)
+            ledge(t - 10, t + 10, floor + 8)
+        ledge(t - 11, t + 11, 35)
+        box(t - 6, 40, t + 6, 36, light)
+        for x in (-4, -1, 2):
+            box(t + x, 39, t + x + 1, 37, deep)
+        ledge(t - 7, t + 7, 41)
+        dome(draw, cx + t, base - 42, 5, 7, stone, gold)
+
+    # Central block and its tall portico
+    box(-25, 38, 25, 3, light)
+    box(-25, 38, -24, 3, top)
+    box(23, 38, 25, 3, mid)
+    box(-21, 30, 21, 7, deep)
+    if night:
+        box(-21, 13, 21, 7, blend(deep, p["window"], 0.45))
+        box(-21, 9, 21, 7, blend(deep, p["window"], 0.75))
+    for i in range(-21, 21, 6):
+        box(i, 30, i + 2, 7, light)
+        box(i, 30, i, 7, top)
+        box(i + 2, 30, i + 2, 7, mid)
+        box(i, 30, i + 2, 30, top)
+    box(-22, 33, 22, 31, light)
+    ledge(-27, 27, 34)
+    for i in range(-22, 23, 4):
+        box(i, 37, i + 1, 36, mid)
+    ledge(-27, 27, 39)
+
+    # Attic, small side domes, drum and the great dome
+    for t in (-21, 21):
+        box(t - 3, 43, t + 3, 40, light)
+        box(t - 1, 42, t + 1, 40, deep)
+        dome(draw, cx + t, base - 44, 3, 5, stone, gold)
+    box(-15, 45, 15, 40, light)
+    box(13, 45, 15, 40, mid)
+    for i in range(-12, 12, 4):
+        arch(i, 41, 3)
+    ledge(-16, 16, 46)
+    box(-11, 53, 11, 47, light)
+    for i in range(-10, 11, 4):
+        box(i, 51, i + 1, 48, glass if night else deep)
+    box(9, 53, 11, 47, mid)
+    ledge(-13, 13, 54)
+    dome(draw, cx, base - 55, 11, 15, stone, gold)
+
+    # Plinth and the wide front steps
+    box(-83, 2, 83, 0, mid)
+    box(-83, 3, 83, 3, top)
+    for i in range(7):
+        box(-22 - i // 2, 6 - i, 22 + i // 2, 6 - i, top if i % 2 == 0 else mid)
+
+
+def tower(draw, x, w, top, body, p, lamps, night, style):
+    """One city building: lit left edge, shaded right side, ordered windows."""
+    pale = blend(body, p["city"][3], 0.55)
+    shadow = blend(body, p["city"][0], 0.6) if body != p["city"][0] else blend(body, p["bank"][0], 0.18)
+    pane = blend(body, p["bank"][0], 0.2 if not night else 0.3)
+    draw.rectangle([x, top, x + w, HORIZON], fill=body)
+    side = max(2, w // 4)
+    draw.rectangle([x + w - side + 1, top, x + w, HORIZON], fill=shadow)
+    draw.line([(x, top), (x, HORIZON)], fill=pale)
+    draw.line([(x, top), (x + w, top)], fill=pale)
+    right = x + w - side - 1
+    if style == 0:  # office floors in long bands of glass
+        for y in range(top + 3, HORIZON - 3, 3):
+            draw.line([(x + 2, y), (right, y)], fill=pane)
+    elif style == 1:  # flats with paired windows
+        for y in range(top + 3, HORIZON - 3, 4):
+            for wx in range(x + 2, right, 3):
+                draw.line([(wx, y), (wx, y + 1)], fill=pane)
+    else:  # glass tower with vertical fins
+        for wx in range(x + 2, right + 1, 2):
+            draw.line([(wx, top + 3), (wx, HORIZON)], fill=pane)
+    step = 3 if style != 1 else 4
+    for y in range(top + 3, HORIZON - 3, step):
+        for wx in range(x + 2, right, 3 if style != 2 else 2):
+            if lamps.random() < (0.36 if night else 0.13):
+                draw.point((wx, y), fill=p["window"])
+
+
+def city(img, p, night, landmark):
+    rng, lamps = np.random.default_rng(23), np.random.default_rng(22)
     layer = Image.fromarray(img)
     draw = ImageDraw.Draw(layer)
-    for depth, (color, low, high) in enumerate([(2, 18, 58), (1, 14, 46), (0, 10, 32)]):
+    for color, low, high in [(2, 16, 62), (1, 12, 46), (0, 9, 28)]:
         x = -6
         while x < W:
-            bw = int(rng.integers(8, 21))
-            # Taller towers in two business districts, low roofs elsewhere
-            centre = max(np.exp(-(((x - 190) / 70) ** 2)), np.exp(-(((x - 545) / 80) ** 2)))
-            bh = int(low + (high - low) * (0.15 + 0.85 * centre) * rng.random() ** 0.6)
-            top = HORIZON - bh - 4
-            body, side = p["city"][color], p["city"][min(color + 1, 3)]
-            draw.rectangle([x, top, x + bw, HORIZON], fill=body)
-            draw.rectangle([x, top, x + max(1, bw // 5), HORIZON], fill=side)
-            if bh > 34 and rng.random() < 0.6:
-                draw.rectangle([x + 3, top - 4, x + bw - 3, top], fill=body)
-                draw.line([(x + bw // 2, top - 10), (x + bw // 2, top - 4)], fill=body)
-            for wy in range(top + 3, HORIZON - 4, 4):
-                for wx in range(x + 3, x + bw - 1, 3):
-                    if lamps.random() < (0.5 if night else 0.34):
-                        draw.point((wx, wy), fill=p["window"] if lamps.random() < 0.7 else side)
-            x += bw + int(rng.integers(-3, 5))
-    vidhana(draw, 372, HORIZON - 5, p)
+            w = int(rng.integers(10, 20))
+            # Towers stand back from the landmark on both sides
+            away = abs(x + w / 2 - landmark)
+            tall = np.exp(-(((away - 170) / 62) ** 2)) + 0.25 * (away > 250)
+            h = int(low + (high - low) * min(1, 0.1 + 0.9 * tall) * rng.uniform(0.5, 1))
+            top, body, style = HORIZON - h - 4, p["city"][color], int(rng.integers(0, 3))
+            if h > 30 and w > 11:
+                kind = rng.integers(0, 4)
+                if kind == 0:  # stepped crown
+                    tower(draw, x + 2, w - 4, top - 5, body, p, lamps, night, style)
+                    tower(draw, x + 4, w - 8, top - 9, body, p, lamps, night, style)
+                    draw.line([(x + w // 2, top - 16), (x + w // 2, top - 10)], fill=body)
+                elif kind == 1:  # mast
+                    draw.rectangle([x + 3, top - 3, x + w - 4, top], fill=body)
+                    draw.line([(x + 5, top - 9), (x + 5, top - 3)], fill=body)
+                elif kind == 2:  # slanted roof
+                    draw.polygon([(x, top), (x + w, top), (x, top - 7)], fill=body)
+                    draw.line([(x, top - 7), (x + w, top)], fill=blend(body, p["city"][3], 0.55))
+                else:  # water tank
+                    draw.rectangle([x + 3, top - 4, x + 7, top - 2], fill=body)
+                    draw.point([(x + 3, top - 1), (x + 7, top - 1)], fill=body)
+            tower(draw, x, w, top, body, p, lamps, night, style)
+            x += w + int(rng.integers(-2, 4))
+    vidhana(draw, landmark, HORIZON - 3, p, night)
     return np.array(layer)
 
 
-def land(p, night):
+def land(p, night, landmark):
     """Hills, city, lake and meadow in one layer with a clear sky."""
     img = np.zeros((H, W, 4), dtype=np.uint8)
     yy, xx = np.mgrid[0:H, 0:W]
@@ -196,17 +327,21 @@ def land(p, night):
     slope = np.gradient(near)[None, :]
     lit = 0.62 - (yy - near) / 80 + slope * 0.5 + (grain - 0.5) * 0.6
     paint(img, (yy > near) & (yy < HORIZON), shade(np.clip(lit, 0, 0.99), p["near"]))
-    img = city(img, p, night)
+    img = city(img, p, night, landmark)
 
     rng = np.random.default_rng(4)
     trees = []
     for x in range(-4, W + 6, 5):
-        if abs(x - 372) < 48 and rng.random() < 0.85:
+        if abs(x - landmark) < 90:
             continue
         r = rng.uniform(3.5, 8)
         trees.append((x + rng.uniform(-2, 2), HORIZON - r * 0.55 - rng.uniform(0, 3), r))
     foliage(img, trees, p["bank"], 30)
-    for x in (116, 262, 288, 470, 610):
+    # A clipped hedge on each side of the front steps
+    for side in (-1, 1):
+        for x in range(30, 88, 4):
+            foliage(img, [(landmark + side * x, HORIZON - 3, 2.6)], p["bank"], 300 + x, rough=1.2, bias=0.1)
+    for x in (landmark - 256, landmark - 112, landmark - 96, landmark + 100, landmark + 238):
         r = rng.uniform(6, 8)
         foliage(img, [(x, HORIZON - 9, r), (x + 5, HORIZON - 6, r - 1.5), (x - 5, HORIZON - 6, r - 2)], p["bloom"], 40 + x)
     paint(img, (yy >= HORIZON - 2) & (yy < HORIZON), p["bank"][0])
@@ -297,23 +432,105 @@ def tree(p, seed, w=420, h=330):
 
 
 def boat(p, night):
-    """A sailboat, two frames side by side."""
-    hull, rim = ("#2a1a40", "#1a1433") if night else ("#7a3b4a", "#4a2338")
-    sail, shadow = ("#f0a08a", "#a85a7c") if night else ("#fffaf0", "#e8cfc4")
-    img = np.zeros((24, 56, 4), dtype=np.uint8)
-    dot = lambda x, y, color: img.__setitem__((y, x), (*rgb(color), 255))
-    for frame in (0, 1):
-        o = frame * 28
-        for y in range(5):
-            for x in range(3 + y, 25 - y):
-                dot(o + x, 17 + y, hull if y else rim)
-        for y in range(15):
-            dot(o + 13, 2 + y, rim)
-            for x in range(1, 1 + int(y * 0.62)):
-                dot(o + 13 + x + (1 if frame and x > 4 else 0), 2 + y, sail if x < max(2, y * 0.36) else shadow)
-            for x in range(1, 1 + int(y * 0.42)):
-                dot(o + 13 - x, 2 + y, shadow if x > y * 0.25 else sail)
-    return img
+    """A sloop sailing right with its reflection. Four frames side by side."""
+    w, h, line = 44, 48, 38  # line is where the hull meets the water
+    if night:
+        hull = ["#5a2c5c", "#40204f", "#2a1840"]
+        rail, sail, wood, flag = "#f0a08a", ["#ffd0a0", "#f2a088", "#c97083", "#96517c"], "#1f1436", "#ffd685"
+    else:
+        hull = ["#d4574c", "#b23f45", "#812f41"]
+        rail, sail, wood, flag = "#fff4e2", ["#ffffff", "#fbf1e2", "#e9d6cb", "#cdb3b6"], "#5a3440", "#e069a2"
+    sheet = np.zeros((h, w * 4, 4), dtype=np.uint8)
+    for frame in range(4):
+        layer = Image.new("RGBA", (w, h))
+        draw = ImageDraw.Draw(layer)
+        mast = 20
+        # Mainsail behind the mast, its free edge bowed by the wind
+        for y in range(5, 28):
+            t = (y - 5) / 22
+            half = round(15 * t**0.72)
+            for i in range(1, half + 1):
+                u = i / 15
+                tone = 1 if u < 0.3 else 0 if u < 0.62 else 1 if u < 0.82 else 2
+                draw.point((mast - i, y), fill=sail[tone])
+            draw.point((mast - max(1, half), y), fill=sail[3])
+        for y, reach in ((12, 5), (18, 7), (23, 9)):  # battens
+            edge = round(15 * ((y - 5) / 22) ** 0.72)
+            draw.line([(mast - edge, y), (mast - edge + reach // 2, y)], fill=sail[3])
+        # Jib in front, hollow along the edge nearest the mast
+        for y in range(8, 28):
+            t = (y - 8) / 19
+            start, end = 2 + round(2.4 * np.sin(np.pi * t)), 2 + round(17 * t)
+            for i in range(start, end + 1):
+                u = (i - start) / max(1, end - start)
+                draw.point((mast + i, y), fill=sail[2 if u < 0.28 else 1 if u < 0.6 else 0])
+        draw.line([(mast + 1, 5), (mast + 20, 28)], fill=wood if night else sail[3])
+        draw.line([(mast, 2), (mast, 31)], fill=wood)
+        draw.line([(mast - 16, 28), (mast, 28)], fill=wood)
+        # Pennant
+        for i in range(1, 7):
+            dy = round(np.sin(i * 0.9 - frame * np.pi / 2) * 0.9)
+            draw.line([(mast - i, 2 + dy), (mast - i, 2 + dy + (1 if i < 5 else 0))], fill=flag)
+        # Cabin
+        draw.rectangle([13, 29, 24, 31], fill=rail)
+        draw.line([(12, 29), (25, 29)], fill=sail[2])
+        for x in (15, 18, 21):
+            draw.point((x, 30), fill=p["window"] if night else "#3f6f93")
+        # Hull: high bow, tucked stern
+        for y in range(30, line + 1):
+            t = (y - 30) / (line - 30)
+            a = round(4 + 5 * t**1.6)
+            b = round(41 - 9 * t**0.85)
+            for x in range(a, b + 1):
+                sheer = 32 - round(2.2 * max(0, (x - 22) / 19) ** 1.6)
+                if y < sheer:
+                    continue
+                if y == sheer:
+                    color = rail
+                elif y >= line - 1:
+                    color = hull[2]
+                else:
+                    color = hull[0] if y <= 34 else hull[1]
+                draw.point((x, y), fill=color)
+        cell = np.array(layer)
+        # Mirror image, broken into streaks that shift each frame
+        for i in range(1, h - line):
+            source = cell[max(0, line - round(i * 2.6))].copy()
+            shift = round(np.sin(i * 1.9 + frame * np.pi / 2) * (0.5 + i * 0.22))
+            source = np.roll(source, shift, axis=0)
+            gaps = (np.arange(w) * 3 + i * 7 + frame * 5) % 11 < i * 0.55
+            source[gaps, 3] = 0
+            source[:, 3] = (source[:, 3] * max(0, 0.62 - i * 0.055)).astype(np.uint8)
+            cell[line + i] = source
+        # Foam at the bow and stern
+        foam = (*rgb(p["water"][-1]), 230)
+        for x in (33, 34, 35 + frame % 2, 6 - frame % 2, 7, 8):
+            cell[line, x] = foam
+        sheet[:, frame * w : (frame + 1) * w] = cell
+    return sheet
+
+
+def far_boat(p, night):
+    """A small sail near the other bank, heading left."""
+    w, h = 16, 18
+    sail, shadow = ("#f6b295", "#b9667f") if night else ("#fffdf6", "#dfcfd0")
+    hull = "#2a1840" if night else "#7d3a48"
+    img = Image.new("RGBA", (w, h))
+    draw = ImageDraw.Draw(img)
+    for y in range(1, 11):
+        draw.line([(8, y), (8 + round(5 * (y / 10) ** 0.75), y)], fill=sail)
+        draw.point((8 + round(5 * (y / 10) ** 0.75), y), fill=shadow)
+        if y > 2:
+            draw.line([(7 - round(5 * (y - 2) / 8), y), (6, y)], fill=shadow)
+    draw.line([(7, 0), (7, 11)], fill=hull)
+    draw.line([(1, 12), (14, 12)], fill=sail)
+    draw.line([(2, 13), (13, 13)], fill=hull)
+    draw.line([(4, 14), (12, 14)], fill=hull)
+    out = np.array(img)
+    for i, alpha in ((15, 0.45), (16, 0.3), (17, 0.18)):
+        out[i] = out[12 - (i - 14) * 3]
+        out[i, :, 3] = (out[i, :, 3] * alpha).astype(np.uint8)
+    return out
 
 
 def save(img, name):
@@ -325,9 +542,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, p in (("day", DAY), ("dusk", DUSK)):
         save(sky(p), f"{name}-sky")
-        save(land(p, name == "dusk"), f"{name}-land")
+        # The dusk landmark stands left of the contact form
+        save(land(p, name == "dusk", 262 if name == "dusk" else 394), f"{name}-land")
         save(tree(p, 19), f"{name}-tree")
         save(boat(p, name == "dusk"), f"{name}-boat")
+        save(far_boat(p, name == "dusk"), f"{name}-boat-far")
         for i, (cw, ch) in enumerate([(150, 52), (96, 34), (60, 20)]):
             save(cloud(cw, ch, p["cloud"], 50 + i), f"{name}-cloud-{i}")
 

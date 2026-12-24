@@ -8,6 +8,8 @@ const W = 720;
 const H = 420;
 const HORIZON = 322;
 const WATER_END = 339;
+/** Where the domed building stands in each painting. */
+const LANDMARK = { day: 394, dusk: 262 };
 const PAPER = "#fff4f0";
 /** Height of the grass-like steps that cut the scene into the page. */
 export const EDGE = 10;
@@ -26,7 +28,7 @@ export const CLOUDS = [
   { file: "cloud-2", width: 60, height: 20, start: 0.4, y: 214, speed: 1.7 },
 ] as const;
 
-const FILES = ["sky", "land", "tree", "boat"] as const;
+const FILES = ["sky", "land", "tree", "boat", "boat-far"] as const;
 export type Art = Record<(typeof FILES)[number], HTMLImageElement>;
 
 async function loadImage(src: string): Promise<HTMLImageElement> {
@@ -75,18 +77,20 @@ export function sceneSize(cssWidth: number, cssHeight: number, dpr: number): Sce
   };
 }
 
-const left = (size: SceneSize) => Math.round((size.width - W) / 2);
+/** Phones are too narrow for the whole painting, so they centre on the building. */
+const left = (size: SceneSize, time: TimeOfDay) =>
+  Math.round(size.width / 2 - (size.width < 320 ? LANDMARK[time] : W / 2));
 const top = (size: SceneSize) => size.height - H;
 
 export function paintSky(ctx: CanvasRenderingContext2D, art: Art, time: TimeOfDay, size: SceneSize) {
   ctx.fillStyle = COLORS[time].top;
   ctx.fillRect(0, 0, size.width, size.height);
-  ctx.drawImage(art.sky, left(size), top(size));
+  ctx.drawImage(art.sky, left(size, time), top(size));
 }
 
-export function paintLand(ctx: CanvasRenderingContext2D, art: Art, size: SceneSize) {
+export function paintLand(ctx: CanvasRenderingContext2D, art: Art, time: TimeOfDay, size: SceneSize) {
   ctx.clearRect(0, 0, size.width, size.height);
-  ctx.drawImage(art.land, left(size), top(size));
+  ctx.drawImage(art.land, left(size, time), top(size));
 }
 
 export function paintEdge(ctx: CanvasRenderingContext2D, time: TimeOfDay, size: SceneSize) {
@@ -145,7 +149,7 @@ export class MovingLayer {
     ctx.setTransform(size.detail, 0, 0, size.detail, 0, -size.movingTop * size.detail);
     ctx.imageSmoothingEnabled = false;
 
-    const ox = left(size);
+    const ox = left(size, this.time);
     const oy = top(size);
     this.birds(t, oy);
     this.lights(t, ox, oy);
@@ -170,8 +174,8 @@ export class MovingLayer {
     const span = this.size.width + 240;
     this.ctx.fillStyle = this.time === "day" ? "#3c5a86" : "#2a1e42";
     for (let i = 0; i < 5; i++) {
-      const x = wrap(t * 13 + 60 - Math.abs(i - 2) * 9, span) - 60;
-      const y = oy + 200 + (i - 2) * 6 + Math.sin(t * 0.7 + i) * 3;
+      const x = wrap(t * 13 + 60 - Math.abs(i - 2) * 13, span) - 60;
+      const y = oy + 200 + (i - 2) * 8 + Math.sin(t * 0.7 + i) * 3;
       const wing = Math.sin(t * 11 + i * 1.7);
       this.box(x, y, 2, 1);
       this.box(x - 2, y - wing * 0.8, 2, 1);
@@ -208,9 +212,18 @@ export class MovingLayer {
       ctx.fillRect(Math.floor(hash(i * 3 + beat) * this.size.width), oy + y, 1 + Math.floor((y - HORIZON) / 5), 1);
     }
     ctx.globalAlpha = 1;
-    const x = wrap(t * 3.2 + this.size.width * 0.62, this.size.width + 60) - 30;
-    const bob = Math.sin(t * 1.8) * 0.8;
-    ctx.drawImage(art.boat, (Math.floor(t * 1.4) % 2) * 28, 0, 28, 24, this.snap(x), this.snap(oy + WATER_END - 24.5 + bob), 28, 24);
+    this.boats(t, oy);
+  }
+
+  private boats(t: number, oy: number) {
+    const { ctx, art } = this;
+    const { width } = this.size;
+    const farX = width + 10 - wrap(t * 1.1 + width * (this.time === "day" ? 0.8 : 0.35), width + 40);
+    ctx.drawImage(art["boat-far"], this.snap(farX), this.snap(oy + 327 - 14 + Math.sin(t * 1.3) * 0.3));
+    // Four frames of 44x48: the pennant and the reflection move
+    const x = wrap(t * 3.2 + width * (this.time === "day" ? 0.7 : 0.2), width + 60) - 50;
+    const y = oy + 334 - 38 + Math.sin(t * 1.8) * 0.6;
+    ctx.drawImage(art.boat, (Math.floor(t * 5) % 4) * 44, 0, 44, 48, this.snap(x), this.snap(y), 44, 48);
   }
 
   private butterflies(t: number) {

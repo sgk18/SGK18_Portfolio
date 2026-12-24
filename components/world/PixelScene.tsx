@@ -64,7 +64,7 @@ export default function PixelScene({ time }: { time: TimeOfDay }) {
       const edgeCtx = place(edge, time === "day" ? height - EDGE : 0, EDGE);
       if (!skyCtx || !landCtx || !frontCtx || !edgeCtx) return;
       paintSky(skyCtx, art, time, size);
-      paintLand(landCtx, art, size);
+      paintLand(landCtx, art, time, size);
       paintEdge(edgeCtx, time, size);
 
       if (moving) moving.size = size;
